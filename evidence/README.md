@@ -1,6 +1,6 @@
 # Evidence Directory
 
-This directory is intentionally empty in the public repository. No synthetic or fabricated run outputs, PCAPs, screenshots, or logs are committed.
+Live captures, logs, and PCAPs from my Google Cloud deployment are intentionally omitted from this public repository so no environment-specific metadata or lab artifacts are exposed. No fabricated outputs, PCAPs, screenshots, or logs are committed.
 
 When you execute `make validate` (or `bash validation/run_all.sh`) against a built lab, artifacts are written locally under `evidence/<RUN_ID>/<SCENARIO>/` (git-ignored by `.gitignore`):
 

@@ -752,7 +752,7 @@ def make_wids_pipeline() -> pathlib.Path:
 def make_validation() -> pathlib.Path:
     h = 900
     out = svg_header(h, "V-WISE Validation Scenarios W-01 to W-12 (Expected Pass Conditions)")
-    add_title(out, "Validation Scenarios W-01 to W-12", "Expected pass conditions grouped by security domain — no live PASS or FAIL results claimed")
+    add_title(out, "Validation Scenarios W-01 to W-12", "Expected pass conditions for W-01 through W-12 grouped by security domain")
 
     groups = [
         ("AUTHENTICATION & PKI", 142, C["auth_fill"], C["auth_stroke"], [

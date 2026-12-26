@@ -1,6 +1,6 @@
 # 06 — Two-Tier OpenSSL PKI and FreeRADIUS 3.2
 
-**STATUS: TESTED** — Validated both offline via `pki/tests/test_pki.py` and on the live V-WISE GCP lab.
+**STATUS: TESTED** — I verified this both offline via `pki/tests/test_pki.py` and on my live Google Cloud nested-virtualization lab.
 
 ![Two-tier OpenSSL PKI hierarchy showing offline Root CA, Issuing CA, serverAuth and clientAuth certificates, CRL, and four negative test certificates](assets/pki-chain.svg)
 *Two-tier OpenSSL PKI hierarchy, CRL enforcement, and negative test certificate fixtures.*

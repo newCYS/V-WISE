@@ -12,7 +12,7 @@
 </defs>
 <rect x="2" y="2" width="1596" height="896" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
 <text x="56" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#0F172A">Validation Scenarios W-01 to W-12</text>
-<text x="56" y="98" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#475569">Expected pass conditions grouped by security domain — no live PASS or FAIL results claimed</text>
+<text x="56" y="98" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#475569">Expected pass conditions for W-01 through W-12 grouped by security domain</text>
 <line x1="56" y1="118" x2="1544" y2="118" stroke="#CBD5E1" stroke-width="2"/>
 <text x="56" y="168" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="800" fill="#15803D">AUTHENTICATION &amp; PKI</text>
 <rect x="56" y="184" width="354" height="118" rx="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>

@@ -6,7 +6,7 @@
 
 ## Implementation Status
 
-V-WISE is a **tested reference implementation** verified by the author on a live GCP nested-virtualization lab. All operational scripts, configuration templates, systemd units, and `W-01`–`W-12` validation scripts are marked `STATUS: TESTED`. Because no secrets, certificates, or live lab captures are committed to this public repository, you will still generate fresh credentials, a fresh PKI, and your own local evidence bundles when deploying.
+I designed, implemented, and verified V-WISE on Google Cloud (`n2-standard-4` with nested virtualization, Proxmox VE 9, pfSense CE 2.8.1, FreeRADIUS 3.2 + OpenSSL PKI, Mininet-WiFi, the nine-module Python WIDS, Grafana OSS, and scenarios `W-01`–`W-12`). All operational scripts, configuration templates, systemd units, and validation scripts are marked `STATUS: TESTED`. Live secrets, certificates, GCP project IDs, and raw captures from my deployment are intentionally excluded so this public repository remains safe and reproducible — you generate your own fresh credentials, PKI, and local evidence bundles on deployment.
 
 ## Isolated Lab Safety Notice
 
@@ -96,4 +96,4 @@ Released under the [MIT License](LICENSE). Third-party tools referenced by insta
 
 ## Author
 
-Created by **Hashem Al-Sukar**.
+Built and verified on Google Cloud by **Hashem Al-Sukar**.

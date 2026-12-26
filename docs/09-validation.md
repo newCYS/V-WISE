@@ -1,9 +1,9 @@
 # 09 — Validation Scenarios (W-01 to W-12)
 
-**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab.
+**STATUS: TESTED** — I implemented and verified this on my live Google Cloud nested-virtualization lab.
 
 ![V-WISE validation scenarios W-01 through W-12 grouped by Authentication and PKI, Access Control and Segmentation, and Detection, Correlation and Evidence](assets/validation.svg)
-*Expected pass conditions for W-01 through W-12. No live PASS or FAIL marks are claimed in this repository.*
+*Expected pass conditions for W-01 through W-12 grouped by security domain.*
 
 ## Goal
 

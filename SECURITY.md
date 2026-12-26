@@ -2,7 +2,7 @@
 
 ## Isolated Lab Scope Only
 
-V-WISE (Virtualized Wireless Infrastructure Security Environment) is strictly a **defensive, isolated laboratory reference implementation**.
+V-WISE (Virtualized Wireless Infrastructure Security Environment) is strictly a **defensive, isolated laboratory environment**.
 
 - Run every component inside the private virtual lab address space (`10.20.0.0/16` and `172.31.254.0/30`).
 - Execute rogue AP, Evil Twin, authentication failure, and policy-violation simulations **only against virtual `mac80211_hwsim` radios** inside `VM-WIFI-CORE`.
@@ -26,4 +26,4 @@ Pull requests and pushes to `main` run `gitleaks` across full repository history
 
 ## Reporting Vulnerabilities
 
-If you discover a security defect in this reference implementation, report it privately through **GitHub Security Advisories** on the repository (do not open a public issue containing exploit details or secret material).
+If you discover a security defect in V-WISE, report it privately through **GitHub Security Advisories** on the repository (do not open a public issue containing exploit details or secret material).

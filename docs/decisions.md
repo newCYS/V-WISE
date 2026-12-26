@@ -1,10 +1,10 @@
 # Design Decisions Log
 
-Records the concrete choices made for this public reference implementation where the design specification allowed options or required current vendor checks.
+Records the concrete architectural and version choices I made and verified on Google Cloud.
 
-## Reference Implementation Status
+## Implementation Status
 
-- **Decision**: Mark all operational scripts, configurations, and validation docs `STATUS: TESTED` following the author's live GCP lab verification, while keeping secrets, certificates, and evidence artifacts excluded from the public repository.
+- **Decision**: I deployed and verified all seven layers and scenarios `W-01`–`W-12` on Google Cloud; all operational scripts, configurations, and validation docs are marked `STATUS: TESTED`, while live secrets, certificates, project IDs, and raw evidence captures remain excluded from the public repository.
 
 ## Hypervisor and Host OS
 

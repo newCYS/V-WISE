@@ -1,6 +1,6 @@
 # 04 — Virtual Networking, Bridges, and L3 NAT
 
-**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab.
+**STATUS: TESTED** — I implemented and verified this on my live Google Cloud nested-virtualization lab.
 
 ![Virtual network fabric showing Cloud NAT, ens4 L3 MASQUERADE, vmbr0 transit /30, pfSense, vmbr1 VLAN-aware bridge, and VLANs 10 through 60](assets/network.svg)
 *Bridges, VLANs, subnets, and gateways. Guests attach only to `vmbr1`; `ens4` is terminated at L3.*

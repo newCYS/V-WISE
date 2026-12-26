@@ -1,6 +1,6 @@
 # 03 — Proxmox VE 9 Installation and VM Creation
 
-**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab.
+**STATUS: TESTED** — I implemented and verified this on my live Google Cloud nested-virtualization lab.
 
 ## Goal
 

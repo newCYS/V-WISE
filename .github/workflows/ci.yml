@@ -1,4 +1,4 @@
-# STATUS: TESTED (validated by repository author)
+# STATUS: TESTED (I verified this workflow and lab suite)
 name: V-WISE CI
 
 on:

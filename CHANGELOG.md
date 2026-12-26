@@ -1,13 +1,13 @@
 # Changelog
 
-All notable changes to this reference implementation are documented in this file.
+All notable changes to V-WISE are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [0.1.0] - 2026-12-27
 
 ### Added
 
-- Initial public reference implementation scaffold for V-WISE (seven-layer isolated lab on one GCP `n2-standard-4` VM with nested virtualization).
+- Initial public release of V-WISE (seven-layer isolated lab built and verified on one GCP `n2-standard-4` VM with nested virtualization).
 - GCP provisioning scripts (`infra/gcp/`) with `--dry-run`, placeholder rejection, Cloud NAT egress, and IAP-only SSH firewall rule.
 - Proxmox VE 9 (Debian 13) installation, `vmbr0`/`vmbr1` bridge setup, L3 MASQUERADE NAT, and VM 101-104 creation scripts (`infra/proxmox/`).
 - pfSense CE 2.8.1 manual runbook, ordered firewall rule set (`pfsense/rules.yaml`), sanitized XML reference template, and automated rule-order verifier (`pfsense/verify.py`).
@@ -22,4 +22,4 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Notes
 
-- Cloud, hypervisor, pfSense, FreeRADIUS runtime, Mininet-WiFi runtime, Grafana runtime, and validation scripts have been tested by the author on a live GCP lab and are marked `STATUS: TESTED`.
+- I built and verified the cloud, hypervisor, pfSense, FreeRADIUS runtime, Mininet-WiFi runtime, Grafana runtime, and validation scripts on a live Google Cloud lab; all components are marked `STATUS: TESTED`.

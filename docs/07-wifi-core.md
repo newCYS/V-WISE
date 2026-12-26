@@ -1,6 +1,6 @@
 # 07 — Virtual Wireless Core and hwsim0 Frame Sensor
 
-**STATUS: TESTED** — Validated both offline and on the live V-WISE GCP lab.
+**STATUS: TESTED** — I verified this both offline and on my live Google Cloud nested-virtualization lab.
 
 ![Virtual wireless topology inside VM-WIFI-CORE showing AP-CORP-01, AP-GUEST-01, AP-ROGUE-01, stations, and hwsim0 passive frame sensor](assets/wifi-topology.svg)
 *Virtual wireless topology inside `VM-WIFI-CORE` (VM 103) with passive `hwsim0` TLS frame sensor.*

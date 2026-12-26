@@ -1,6 +1,6 @@
 # 05 — pfSense CE 2.8.1 Firewall and Routing
 
-**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab.
+**STATUS: TESTED** — I implemented and verified this on my live Google Cloud nested-virtualization lab.
 
 ![pfSense CE 2.8.1 firewall trust zones showing allowed data, authentication, and telemetry flows and red blocked flows](assets/firewall-zones.svg)
 *Trust zones and first-match-wins rule evaluation on pfSense CE 2.8.1.*
