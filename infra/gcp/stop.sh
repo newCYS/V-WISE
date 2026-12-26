@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation (with gcloud CLI authenticated)
 # Stops the V-WISE L1 GCP instance cleanly to halt compute charges (disk remains billed).
 set -euo pipefail

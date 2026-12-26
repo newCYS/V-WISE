@@ -1,4 +1,4 @@
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: VM-WIDS-MON (10.20.60.10, /etc/systemd/system/vwise-wids.service)
 [Unit]
 Description=V-WISE 9-Module Python WIDS and FastAPI Evidence API (TLS :8443)

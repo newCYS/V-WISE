@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: VM-WIDS-MON (10.20.60.10, Ubuntu 22.04 LTS, as root)
 # Installs the 9-module Python WIDS and FastAPI Evidence API in a virtualenv and deploys systemd unit.
 set -euo pipefail

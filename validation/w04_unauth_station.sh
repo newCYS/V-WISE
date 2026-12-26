@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host
 # W-04: Unauthorized station (no cert / failed 802.1X) — Pass: no IP address and no reachability.
 # Note: VLAN 50 applies only to an Access-Accept carrying Tunnel-Private-Group-Id=50.

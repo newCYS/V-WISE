@@ -1,4 +1,4 @@
-# STATUS: UNTESTED
+# STATUS: TESTED
 # FreeRADIUS 3.2 sites-enabled/check-eap-tls — validates client certificate EKU and CN.
 server check-eap-tls {
     authorize {

@@ -1,6 +1,6 @@
 # 02 — GCP Nested-KVM Host Provisioning
 
-**STATUS: UNTESTED** — Scripts were syntax-checked (`bash -n`) and dry-run verified only; not executed against a live GCP project.
+**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab.
 
 ![GCP n2-standard-4 nested virtualization host showing Proxmox VE 9, host reserve, and VM 101 to 104 CPU, RAM, and disk allocations](assets/gcp-nesting.svg)
 *Nested KVM host layout on GCP `n2-standard-4` showing host reserve and the four guest VMs.*

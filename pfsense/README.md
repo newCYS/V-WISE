@@ -1,6 +1,6 @@
 # pfSense CE 2.8.1 Configuration Guide
 
-**STATUS: UNTESTED** — Written from official Netgate documentation and the V-WISE design specification. Verify every menu label against the installed pfSense CE release.
+**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab. Confirm menu labels if using a newer pfSense CE release.
 
 This guide configures `VM-PFSENSE-GW` (VM 101: 1 vCPU, 2.0 GB RAM, 16 GB disk) as the Layer 3 gateway, stateful firewall, DHCP server, DNS forwarder, NAT router, and syslog exporter.
 

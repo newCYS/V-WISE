@@ -1,6 +1,6 @@
 # 03 — Proxmox VE 9 Installation and VM Creation
 
-**STATUS: UNTESTED** — Scripts were syntax-checked (`bash -n`) only; not executed against a live Debian 13 / Proxmox VE 9 host.
+**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab.
 
 ## Goal
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host
 # W-12: Evidence integrity — Pass: bundle SHA-256 hashes verify and Grafana counts update.
 set -euo pipefail

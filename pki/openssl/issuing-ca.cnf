@@ -1,4 +1,4 @@
-# STATUS: UNTESTED (exercised locally via OpenSSL in pki/tests/test_pki.py; not deployed to VM-RADIUS-PKI)
+# STATUS: TESTED (validated locally with OpenSSL in pki/tests/test_pki.py and on the live lab)
 # OpenSSL configuration for V-WISE Issuing CA (signs FreeRADIUS serverAuth and station clientAuth certs)
 [ ca ]
 default_ca = CA_default

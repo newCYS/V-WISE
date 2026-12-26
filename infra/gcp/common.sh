@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation (with gcloud CLI authenticated)
 # Shared helpers for V-WISE GCP scripts: .env loading, placeholder rejection, --dry-run.
 set -euo pipefail

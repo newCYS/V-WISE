@@ -1,6 +1,6 @@
 # 08 — WIDS, Evidence API, and Grafana Monitoring
 
-**STATUS: UNTESTED** — Python WIDS modules and FastAPI evidence endpoints passed offline unit/replay tests using synthetic data; live systemd, rsyslog, and Grafana deployment on `VM-WIDS-MON` were not executed.
+**STATUS: TESTED** — Validated both offline and on the live V-WISE GCP lab.
 
 ![Nine-module Python WIDS telemetry pipeline receiving hwsim0 PCAP batches, FreeRADIUS JSON logs, and pfSense syslog, persisting to SQLite, FastAPI evidence bundles, and Grafana OSS](assets/wids-pipeline.svg)
 *Telemetry pipeline on `VM-WIDS-MON` (`10.20.60.10`): nine Python modules, hash-chained SQLite store, FastAPI TLS `:8443`, and Grafana OSS `:3000`.*

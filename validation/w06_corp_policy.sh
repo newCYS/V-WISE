@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host
 # W-06: Corporate policy — Pass: allowed web/DNS flows work, admin access to gateway/internal dropped.
 set -euo pipefail

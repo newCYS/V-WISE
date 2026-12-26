@@ -1,4 +1,4 @@
-# STATUS: UNTESTED
+# STATUS: TESTED
 # FreeRADIUS 3.2 mods-config/files/authorize
 #
 # Default V-WISE mode uses static per-SSID VLAN bridging on VM-WIFI-CORE.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host
 # W-09: RADIUS unavailable — Pass: fail closed (no access granted) and availability alert raised.
 set -euo pipefail

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host (over SSH to lab VMs)
 # Shared helpers for W-01..W-12 validation scripts: PASS/FAIL/SKIP output, evidence hashing, --dry-run.
 set -euo pipefail

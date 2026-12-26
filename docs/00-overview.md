@@ -1,6 +1,6 @@
 # 00 — Overview
 
-**STATUS: UNTESTED** — Reference documentation generated from the V-WISE design specification and official vendor docs.
+**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab.
 
 ![V-WISE seven-layer architecture showing GCP host, Proxmox VE 9, VLAN bridges, virtual wireless core, FreeRADIUS and PKI, pfSense firewall, and Python WIDS with Grafana](assets/architecture.svg)
 *Seven-layer architecture of V-WISE running inside one GCP `n2-standard-4` host with nested virtualization.*

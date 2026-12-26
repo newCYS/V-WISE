@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation (with gcloud CLI authenticated)
 # Provisions Cloud Router, Cloud NAT, IAP SSH rule, and the GCP n2-standard-4 nested-KVM L1 host.
 set -euo pipefail

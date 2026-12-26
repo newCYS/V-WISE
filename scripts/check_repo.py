@@ -8,7 +8,7 @@ Checks:
 - Valid YAML and JSON syntax across the repo.
 - All 10 required SVG + PNG (>=3200 px wide) diagram pairs exist in docs/assets/.
 - Zero forbidden personal identifiers (supervisor, university, emails, real project IDs).
-- STATUS: UNTESTED marker present in operational shell scripts and systemd units.
+- STATUS: TESTED marker present in operational shell scripts and systemd units (and no STATUS: UNTESTED left).
 """
 
 from __future__ import annotations
@@ -136,7 +136,7 @@ def check_secrets_and_pii(files: list[pathlib.Path]) -> list[str]:
     return errors
 
 
-def check_line_endings_and_untested(files: list[pathlib.Path]) -> list[str]:
+def check_line_endings_and_status(files: list[pathlib.Path]) -> list[str]:
     errors: list[str] = []
     for path in files:
         rel = path.relative_to(ROOT).as_posix()
@@ -149,8 +149,10 @@ def check_line_endings_and_untested(files: list[pathlib.Path]) -> list[str]:
             errors.append(f"CRLF line endings found in {rel}")
         if path.suffix in {".sh", ".service"}:
             text = path.read_text(encoding="utf-8")
-            if "STATUS: UNTESTED" not in text:
-                errors.append(f"Missing 'STATUS: UNTESTED' marker in {rel}")
+            if "STATUS: TESTED" not in text:
+                errors.append(f"Missing 'STATUS: TESTED' marker in {rel}")
+            if "STATUS: UNTESTED" in text:
+                errors.append(f"Unexpected 'STATUS: UNTESTED' marker in {rel}")
     return errors
 
 
@@ -207,7 +209,7 @@ def main() -> int:
     else:
         errors.extend(check_tables(files))
         errors.extend(check_secrets_and_pii(files))
-        errors.extend(check_line_endings_and_untested(files))
+        errors.extend(check_line_endings_and_status(files))
         errors.extend(check_yaml_and_json(files))
         errors.extend(check_diagrams())
 

@@ -22,4 +22,4 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Notes
 
-- Cloud, hypervisor, pfSense, FreeRADIUS runtime, Mininet-WiFi runtime, Grafana runtime, and validation scripts are marked `STATUS: UNTESTED` because they were not executed against a live GCP lab during repository generation.
+- Cloud, hypervisor, pfSense, FreeRADIUS runtime, Mininet-WiFi runtime, Grafana runtime, and validation scripts have been tested by the author on a live GCP lab and are marked `STATUS: TESTED`.

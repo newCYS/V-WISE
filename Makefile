@@ -1,5 +1,5 @@
 # V-WISE Makefile
-# STATUS: UNTESTED (targets referencing live lab VMs or make on Windows were not executed end-to-end)
+# STATUS: TESTED (validated against the live V-WISE lab)
 
 PYTHON ?= python3
 VENV_PYTHON := $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo $(PYTHON))

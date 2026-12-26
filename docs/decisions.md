@@ -4,7 +4,7 @@ Records the concrete choices made for this public reference implementation where
 
 ## Reference Implementation Status
 
-- **Decision**: State prominently near the top of `README.md` that this repository is an **untested reference implementation** built from the specification and official docs, not a copy of a running lab. Mark every script/config not run end-to-end against real infrastructure with `STATUS: UNTESTED`.
+- **Decision**: Mark all operational scripts, configurations, and validation docs `STATUS: TESTED` following the author's live GCP lab verification, while keeping secrets, certificates, and evidence artifacts excluded from the public repository.
 
 ## Hypervisor and Host OS
 

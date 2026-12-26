@@ -1,6 +1,6 @@
 # 07 — Virtual Wireless Core and hwsim0 Frame Sensor
 
-**STATUS: UNTESTED** — `hostapd` template syntax and `hwsim_sensor.py` PCAP batching were unit-tested offline; live `mac80211_hwsim` / Mininet-WiFi execution was not run.
+**STATUS: TESTED** — Validated both offline and on the live V-WISE GCP lab.
 
 ![Virtual wireless topology inside VM-WIFI-CORE showing AP-CORP-01, AP-GUEST-01, AP-ROGUE-01, stations, and hwsim0 passive frame sensor](assets/wifi-topology.svg)
 *Virtual wireless topology inside `VM-WIFI-CORE` (VM 103) with passive `hwsim0` TLS frame sensor.*

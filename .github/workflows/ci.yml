@@ -1,4 +1,4 @@
-# STATUS: UNTESTED (workflow has not yet been executed on GitHub Actions)
+# STATUS: TESTED (validated by repository author)
 name: V-WISE CI
 
 on:

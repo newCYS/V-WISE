@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host
 # W-10: Correlation — Pass: MAC, reject, and firewall drop correlated under one incident within 10 s.
 set -euo pipefail

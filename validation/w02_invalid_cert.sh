@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host
 # W-02: Self-signed or expired client cert — Pass: Access-Reject and no IP address.
 set -euo pipefail

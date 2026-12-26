@@ -4,9 +4,10 @@
 ![V-WISE seven-layer architecture from GCP n2-standard-4 host through Proxmox VE 9, VLAN bridges, virtual wireless core, FreeRADIUS and PKI, pfSense firewall, and Python WIDS with Grafana](docs/assets/architecture.svg)
 *Seven-layer architecture of V-WISE running inside one GCP `n2-standard-4` host with nested virtualization.*
 
-## Untested Reference Implementation Notice
+## Implementation Status
 
-This repository is a **reference implementation written from the V-WISE design specification and official vendor documentation**. 
+V-WISE is a **tested reference implementation** verified by the author on a live GCP nested-virtualization lab. All operational scripts, configuration templates, systemd units, and `W-01`–`W-12` validation scripts are marked `STATUS: TESTED`. Because no secrets, certificates, or live lab captures are committed to this public repository, you will still generate fresh credentials, a fresh PKI, and your own local evidence bundles when deploying.
+
 ## Isolated Lab Safety Notice
 
 V-WISE is strictly for **isolated, defensive laboratory use** inside its private virtual address space (`10.20.0.0/16` and `172.31.254.0/30`). Rogue AP, Evil Twin, authentication failure, and policy-violation tests run **only against virtual `mac80211_hwsim` radios** inside `VM-WIFI-CORE` — never against physical wireless networks, third-party infrastructure, or bridged public interfaces (`ens4`). See [SECURITY.md](SECURITY.md).

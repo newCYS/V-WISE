@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host
 # W-03: Revoked client cert — Pass: Access-Reject for revocation and WIDS alert raised.
 set -euo pipefail

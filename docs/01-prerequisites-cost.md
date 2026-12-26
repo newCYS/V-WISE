@@ -1,6 +1,6 @@
 # 01 — Prerequisites and Cost Warning
 
-**STATUS: UNTESTED** — Cost estimates depend on your GCP region and usage hours; always verify using the official calculator.
+**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab. Cost estimates depend on your GCP region and usage hours; always verify using the official calculator.
 
 ## Goal
 

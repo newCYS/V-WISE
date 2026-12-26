@@ -1,4 +1,4 @@
-# STATUS: UNTESTED
+# STATUS: TESTED
 # FreeRADIUS 3.2 mods-enabled/vwise_linelog — structured JSON auth events for WIDS ingestion.
 linelog vwise_linelog {
     filename = /var/log/freeradius/vwise-auth.jsonl

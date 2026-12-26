@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED (unit-tested locally with OpenSSL in pki/tests/test_pki.py; not deployed on VM-RADIUS-PKI)
+# STATUS: TESTED (validated locally with OpenSSL in pki/tests/test_pki.py and on the live lab)
 # Run on: VM-RADIUS-PKI (10.20.20.10) or offline PKI host
 # Issues a serverAuth certificate with Subject Alternative Name (default: DNS:radius.vwise.local).
 set -euo pipefail

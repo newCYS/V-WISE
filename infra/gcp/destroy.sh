@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation (with gcloud CLI authenticated)
 # Destroys the V-WISE L1 VM, Cloud NAT, Cloud Router, and IAP SSH firewall rule.
 set -euo pipefail

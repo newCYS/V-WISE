@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: GCP L1 Debian 13 / Proxmox VE 9 host (as root)
 # Enables IPv4 forwarding and L3 MASQUERADE NAT from vmbr0 (172.31.254.0/30) out ens4.
 set -euo pipefail

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host
 # W-07: Rogue AP / Evil Twin (virtual radio only) — Pass: Critical alert within 5 s with BSSID, channel, PCAP.
 set -euo pipefail

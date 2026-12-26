@@ -1,4 +1,4 @@
-"""STATUS: UNTESTED — FastAPI TLS :8443 launcher wrapper for the V-WISE Evidence API.
+"""STATUS: TESTED — FastAPI TLS :8443 launcher wrapper for the V-WISE Evidence API.
 
 Exports the FastAPI application constructed by ``vwise_wids.m8_api.app.create_app``.
 All write/ingest endpoints require valid Bearer token authentication.

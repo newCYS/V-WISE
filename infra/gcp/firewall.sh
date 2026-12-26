@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation (with gcloud CLI authenticated)
 # Creates the IAP-only SSH firewall rule for the V-WISE L1 host (no 0.0.0.0/0).
 set -euo pipefail

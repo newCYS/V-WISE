@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: GCP L1 Debian 13 host (as root)
 # Installs Proxmox VE 9.x (trixie no-subscription) on Debian 13 with LVM-thin (no ZFS/Ceph).
 # Two-phase script: --phase 1 installs kernel and asks for reboot; --phase 2 installs proxmox-ve.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host
 # Runs validation scenarios W-01 through W-12, writes a summary report, and exits non-zero on any FAIL.
 set -euo pipefail

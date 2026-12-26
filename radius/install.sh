@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: VM-RADIUS-PKI (10.20.20.10, Ubuntu 22.04 LTS, as root)
 # Installs FreeRADIUS 3.2 from the official NetworkRADIUS APT repository and deploys V-WISE EAP-TLS configs.
 set -euo pipefail

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: GCP L1 Proxmox VE 9 host (as root)
 # Creates Ubuntu 22.04 cloud-init template 9000 and the four V-WISE VMs (101-104) on LVM-thin.
 set -euo pipefail

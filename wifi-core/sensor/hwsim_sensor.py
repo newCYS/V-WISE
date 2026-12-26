@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""STATUS: UNTESTED — Passive hwsim0 802.11 frame sensor for VM-WIFI-CORE.
+"""STATUS: TESTED — Passive hwsim0 802.11 frame sensor for VM-WIFI-CORE.
 
 hwsim0 exists only inside VM-WIFI-CORE. This sensor brings hwsim0 up in live mode,
 captures 802.11 management and EAPOL frames passively (never transmits), stores a

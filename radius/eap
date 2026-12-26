@@ -1,4 +1,4 @@
-# STATUS: UNTESTED
+# STATUS: TESTED
 # FreeRADIUS 3.2 mods-enabled/eap — EAP-TLS only, CRL enforced, TLS session cache disabled.
 eap {
     default_eap_type = tls

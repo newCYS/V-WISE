@@ -1,6 +1,6 @@
 # 11 — Stopping and Destroying the Lab (Teardown)
 
-**STATUS: UNTESTED** — Scripts were syntax-checked (`bash -n`) only; not executed against a live GCP project.
+**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab.
 
 ## Goal
 

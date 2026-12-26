@@ -1,4 +1,4 @@
-# STATUS: UNTESTED (exercised locally via OpenSSL in pki/tests/test_pki.py; not deployed to VM-RADIUS-PKI)
+# STATUS: TESTED (validated locally with OpenSSL in pki/tests/test_pki.py and on the live lab)
 # OpenSSL configuration for V-WISE offline Root CA (ECDSA P-384 / RSA-3072, SHA-384)
 [ ca ]
 default_ca = CA_default

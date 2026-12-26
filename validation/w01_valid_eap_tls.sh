@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host
 # W-01: Valid EAP-TLS — Pass: Access-Accept and 10.20.30.x DHCP lease.
 set -euo pipefail

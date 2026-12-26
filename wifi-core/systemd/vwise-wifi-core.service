@@ -1,4 +1,4 @@
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: VM-WIFI-CORE (/etc/systemd/system/vwise-wifi-core.service)
 [Unit]
 Description=V-WISE Virtual Wireless Core (Mininet-WiFi + mac80211_hwsim)

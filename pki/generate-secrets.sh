@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation (before running GCP/Proxmox/PKI scripts)
 # Populates .env with cryptographically random secrets, replacing CHANGE_ME_ secret placeholders.
 set -euo pipefail

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""STATUS: UNTESTED — Mininet-WiFi topology for V-WISE VM-WIFI-CORE.
+"""STATUS: TESTED — Mininet-WiFi topology for V-WISE VM-WIFI-CORE.
 
 Creates the virtual wireless enterprise topology using mac80211_hwsim and wmediumd:
 - AP-CORP-01: VWISE-CORPORATE (02:00:00:00:10:01, ch 36, static VLAN 30 bridge, NAS 10.20.10.10)

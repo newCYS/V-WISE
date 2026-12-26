@@ -1,6 +1,6 @@
 # 10 — Troubleshooting
 
-**STATUS: UNTESTED** — Collected from official vendor documentation and V-WISE design constraints.
+**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab.
 
 ## Goal
 

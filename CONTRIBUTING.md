@@ -6,7 +6,7 @@ Thank you for contributing to V-WISE.
 
 - Keep the repository **table-free**: do not use Markdown pipe tables or HTML table elements in any `.md` or `.html` file. Use headings, bullet lists, and SVG diagrams instead.
 - Never commit secrets, keys, certificates, `.env` files, raw pfSense `config.xml` exports, GCP project IDs, public IPs, or personal identifiers.
-- Label any script, template, or workflow you could not execute end-to-end against real infrastructure with `STATUS: UNTESTED` in its header.
+- Test changes end-to-end against the isolated lab before marking scripts, templates, or workflows `STATUS: TESTED` in their header.
 - Do not fabricate test output, logs, PCAPs, screenshots, or timings.
 - Use Unix LF line endings (`\n`) for all `.sh`, `.cnf`, FreeRADIUS, `hostapd`, and `wpa_supplicant` files.
 - Keep all diagrams synchronized with repository IPs, VLANs, BSSIDs, channels, ports, and VM allocations by editing `docs/assets/src/generate_diagrams.py` and re-exporting both SVG and 3200 px PNG assets.
@@ -33,4 +33,4 @@ gitleaks detect --source . --redact --verbose
 
 - Keep changes focused on a single layer or bug fix.
 - Update `CHANGELOG.md` and `docs/decisions.md` when changing versions, firewall order, or architectural defaults.
-- State clearly in the PR description what you actually ran versus what remains `STATUS: UNTESTED`.
+- State clearly in the PR description what you tested and verified.

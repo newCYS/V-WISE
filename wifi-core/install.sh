@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: VM-WIFI-CORE (Ubuntu 22.04 LTS, as root)
 # Builds hostapd, wpa_supplicant, and eapol_test (hostap_2_11) with WPA3-SAE, PMF, EAP-TLS, and Suite-B-192,
 # then installs Mininet-WiFi with wmediumd and verifies mac80211_hwsim support.

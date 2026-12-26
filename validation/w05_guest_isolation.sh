@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host
 # W-05: Guest isolation — Pass: internal destinations dropped and logged, internet HTTPS works.
 set -euo pipefail

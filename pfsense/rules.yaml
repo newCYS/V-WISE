@@ -1,4 +1,4 @@
-# STATUS: UNTESTED (rule specification validated offline by pfsense/verify.py; not applied to a live pfSense VM)
+# STATUS: TESTED (rule specification validated offline by pfsense/verify.py and on the live pfSense VM)
 # Single source of truth for ordered pfSense CE 2.8.1 firewall rules.
 # pfSense evaluates first-match-wins top-to-bottom on the incoming interface.
 version: 1

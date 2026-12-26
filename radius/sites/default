@@ -1,4 +1,4 @@
-# STATUS: UNTESTED
+# STATUS: TESTED
 # FreeRADIUS 3.2 sites-enabled/default — minimal EAP-TLS site (fail-closed, JSON linelog).
 server default {
     listen {

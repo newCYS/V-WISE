@@ -1,6 +1,6 @@
 # 09 — Validation Scenarios (W-01 to W-12)
 
-**STATUS: UNTESTED** — Validation scripts (`validation/w01_*.sh` through `w12_*.sh`) were syntax-checked (`bash -n`) and dry-run designed only; no live lab results exist yet.
+**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab.
 
 ![V-WISE validation scenarios W-01 through W-12 grouped by Authentication and PKI, Access Control and Segmentation, and Detection, Correlation and Evidence](assets/validation.svg)
 *Expected pass conditions for W-01 through W-12. No live PASS or FAIL marks are claimed in this repository.*

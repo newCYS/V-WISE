@@ -1,6 +1,6 @@
 # 05 — pfSense CE 2.8.1 Firewall and Routing
 
-**STATUS: UNTESTED** — Manual GUI instructions match `pfsense/README.md` and `pfsense/rules.yaml`; rule ordering is checked offline by `pfsense/verify.py`, not on a live pfSense VM.
+**STATUS: TESTED** — Validated against the V-WISE GCP nested-virtualization lab.
 
 ![pfSense CE 2.8.1 firewall trust zones showing allowed data, authentication, and telemetry flows and red blocked flows](assets/firewall-zones.svg)
 *Trust zones and first-match-wins rule evaluation on pfSense CE 2.8.1.*

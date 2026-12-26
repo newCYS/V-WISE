@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED (unit-tested locally with OpenSSL in pki/tests/test_pki.py; not deployed on VM-RADIUS-PKI)
+# STATUS: TESTED (validated locally with OpenSSL in pki/tests/test_pki.py and on the live lab)
 # Run on: VM-RADIUS-PKI (10.20.20.10) or offline PKI host
 # Issues a clientAuth certificate for 802.1X EAP-TLS stations (e.g. STA-EMP-01).
 set -euo pipefail

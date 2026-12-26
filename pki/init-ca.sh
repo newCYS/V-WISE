@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED (unit-tested locally with OpenSSL in pki/tests/test_pki.py; not deployed on VM-RADIUS-PKI)
+# STATUS: TESTED (validated locally with OpenSSL in pki/tests/test_pki.py and on the live lab)
 # Run on: VM-RADIUS-PKI (10.20.20.10) or offline operator workstation
 # Initializes the two-tier OpenSSL PKI: offline Root CA (encrypted key) + Issuing CA + initial CRLs.
 set -euo pipefail

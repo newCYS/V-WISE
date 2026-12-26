@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: VM-WIDS-MON (10.20.60.10, Ubuntu 22.04 LTS, as root)
 # Installs Grafana OSS and frser-sqlite-datasource, then deploys V-WISE dashboards (read-only SQLite).
 set -euo pipefail

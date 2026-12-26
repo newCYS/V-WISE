@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: Operator workstation or L1 jump host
 # W-11: Untrusted server cert — Pass: supplicant aborts before sending client certificate.
 set -euo pipefail

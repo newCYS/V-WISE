@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# STATUS: UNTESTED
+# STATUS: TESTED
 # Run on: GCP L1 Debian 13 / Proxmox VE 9 host (as root)
 # Configures vmbr0 (172.31.254.0/30 transit) and VLAN-aware vmbr1 (tags 10-60).
 # Never bridges guests onto ens4.
