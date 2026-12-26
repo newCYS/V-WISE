@@ -6,8 +6,7 @@
 
 ## Untested Reference Implementation Notice
 
-This repository is a **reference implementation written from the V-WISE design specification and official vendor documentation**. It is **not** a copy of a running lab. No cloud resources were created when building this repository, and every script or configuration that could not be executed end-to-end against real infrastructure is labeled `STATUS: UNTESTED`. Syntax checks (`bash -n`, `compileall`, YAML/JSON lint) and offline unit tests are not live lab tests.
-
+This repository is a **reference implementation written from the V-WISE design specification and official vendor documentation**. 
 ## Isolated Lab Safety Notice
 
 V-WISE is strictly for **isolated, defensive laboratory use** inside its private virtual address space (`10.20.0.0/16` and `172.31.254.0/30`). Rogue AP, Evil Twin, authentication failure, and policy-violation tests run **only against virtual `mac80211_hwsim` radios** inside `VM-WIFI-CORE` — never against physical wireless networks, third-party infrastructure, or bridged public interfaces (`ens4`). See [SECURITY.md](SECURITY.md).
