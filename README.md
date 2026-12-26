@@ -16,6 +16,11 @@ V-WISE is strictly for **isolated, defensive laboratory use** inside its private
 
 V-WISE lets a practitioner reproduce an enterprise wireless security laboratory inside a single Google Cloud VM using nested virtualization. It combines a VLAN-aware Proxmox VE 9 fabric, pfSense CE 2.8.1 segmentation, FreeRADIUS 3.2 EAP-TLS backed by a two-tier OpenSSL PKI with CRL checks, Mininet-WiFi virtual radios (`mac80211_hwsim` + `wmediumd`), a nine-module Python WIDS with a FastAPI evidence API (`:8443/TLS`), Grafana OSS dashboards (`:3000`), and twelve validation scenarios (`W-01` through `W-12`).
 
+## Technology Stack
+
+![V-WISE technology stack showcase displaying official logos for Google Cloud, Proxmox VE 9, Debian 13, Ubuntu 22.04 LTS, pfSense CE, FreeRADIUS 3.2, OpenSSL, Mininet-WiFi, Python, FastAPI, SQLite, and Grafana OSS](docs/assets/tech-stack.svg)
+*Official vendor and open-source project logos for layers L1 through L7. Third-party trademarks remain the property of their respective owners; see [docs/assets/CREDITS.md](docs/assets/CREDITS.md).*
+
 ## What Is Emulated and What Is Not
 
 - **Emulated**: IEEE 802.11 management/data frames via `mac80211_hwsim`, basic path-loss/interference modeling via `wmediumd`, real `hostapd` / `wpa_supplicant` WPA3-Enterprise 128-bit and WPA3-SAE handshakes, real 802.1X EAP-TLS with OpenSSL X.509/CRL verification, real VLAN-tagged bridging and pfSense stateful firewall enforcement, and live WIDS telemetry correlation.

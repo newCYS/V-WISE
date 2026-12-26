@@ -13,6 +13,7 @@ Design system:
 
 from __future__ import annotations
 
+import base64
 import html
 import pathlib
 import re
@@ -20,6 +21,7 @@ import subprocess
 import sys
 
 ASSETS_DIR = pathlib.Path(__file__).resolve().parents[1]
+LOGOS_DIR = ASSETS_DIR / "logos"
 WIDTH = 1600
 FONT_SANS = "Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
 FONT_MONO = "'JetBrains Mono', Consolas, 'Courier New', monospace"
@@ -190,6 +192,42 @@ def add_legend(out: list[str], y: int, include_bad: bool = True) -> None:
         cx += 330
 
 
+def embed_logo(
+    filename: str,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    *,
+    badge: bool = False,
+    pad: float = 5,
+    rx: float = 8,
+    stroke: str | None = None,
+) -> str:
+    """Embed a local vendor SVG or PNG logo as a self-contained data-URI <image> element."""
+    path = LOGOS_DIR / filename
+    raw = path.read_bytes()
+    if filename.endswith(".svg"):
+        mime = "image/svg+xml"
+    elif filename.endswith(".png"):
+        mime = "image/png"
+    else:
+        raise ValueError(f"Unsupported logo type: {filename}")
+    b64 = base64.b64encode(raw).decode("ascii")
+    parts: list[str] = []
+    if badge:
+        sc = f' stroke="{stroke}" stroke-width="1.5"' if stroke else ""
+        parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" fill="#FFFFFF"{sc}/>')
+        ix, iy, iw, ih = x + pad, y + pad, w - 2 * pad, h - 2 * pad
+    else:
+        ix, iy, iw, ih = x, y, w, h
+    parts.append(
+        f'<image x="{ix:.1f}" y="{iy:.1f}" width="{iw:.1f}" height="{ih:.1f}" '
+        f'href="data:{mime};base64,{b64}" preserveAspectRatio="xMidYMid meet"/>'
+    )
+    return "\n".join(parts)
+
+
 def assert_min_font_size(svg_text: str, name: str) -> None:
     for m in re.finditer(r'font-size="([0-9.]+)"', svg_text):
         sz = float(m.group(1))
@@ -237,21 +275,24 @@ def make_hero() -> pathlib.Path:
         f'<text x="80" y="294" font-family="{FONT_SANS}" font-size="19" fill="#94A3B8">Reproducible enterprise WLAN security lab inside one nested-KVM GCP VM</text>'
     )
     pills = [
-        ("Proxmox VE 9", "#6D28D9"),
-        ("pfSense CE", "#B45309"),
-        ("FreeRADIUS 3.2", "#15803D"),
-        ("Mininet-WiFi", "#0E7490"),
-        ("Python WIDS", "#BE185D"),
-        ("W-01 to W-12", "#0284C7"),
+        ("google-cloud.svg", "GCP", "#0284C7", 28),
+        ("proxmox.svg", "Proxmox VE 9", "#6D28D9", 28),
+        ("pfsense.svg", "pfSense CE", "#B45309", 28),
+        ("freeradius.svg", "FreeRADIUS 3.2", "#15803D", 28),
+        ("mininet-wifi.png", "Mininet-WiFi", "#0E7490", 52),
+        ("python.svg", "Python WIDS", "#BE185D", 28),
+        ("grafana.svg", "Grafana", "#F46800", 28),
     ]
     px = 80
-    for label, stroke in pills:
-        pw = len(label) * 10.5 + 34
-        out.append(f'<rect x="{px}" y="346" width="{pw:.0f}" height="42" rx="10" fill="#111C35" stroke="{stroke}" stroke-width="2"/>')
+    for icon, label, stroke, icon_w in pills:
+        pw = icon_w + 18 + len(label) * 10.2 + 24
+        out.append(f'<rect x="{px:.1f}" y="346" width="{pw:.1f}" height="46" rx="10" fill="#111C35" stroke="{stroke}" stroke-width="2"/>')
+        out.append(embed_logo(icon, px + 8, 353, icon_w + 6, 32, badge=True, pad=3, rx=6))
+        tx = px + 8 + icon_w + 6 + 12
         out.append(
-            f'<text x="{px + pw / 2:.1f}" y="373" text-anchor="middle" font-family="{FONT_SANS}" font-size="16" font-weight="600" fill="#E2E8F0">{esc(label)}</text>'
+            f'<text x="{tx:.1f}" y="375" font-family="{FONT_SANS}" font-size="16" font-weight="600" fill="#E2E8F0">{esc(label)}</text>'
         )
-        px += pw + 14
+        px += pw + 12
     return save_svg("hero.svg", out)
 
 
@@ -260,24 +301,31 @@ def make_architecture() -> pathlib.Path:
     out = svg_header(h, "V-WISE Seven-Layer Architecture")
     add_title(out, "V-WISE Seven-Layer Architecture", "Complete stack inside a single GCP n2-standard-4 host with nested virtualization")
     layers = [
-        ("L7", "Monitoring, WIDS & Evidence", "9-module Python WIDS · FastAPI TLS (:8443) · SQLite · Grafana (:3000) · VLAN 60 (10.20.60.10)", C["wids_fill"], C["wids_stroke"]),
-        ("L6", "Enforcement & Segmentation", "pfSense CE 2.8.1 (VM 101) · Default Deny · Inter-VLAN Routing · NAT · DHCP · RFC 5424 Syslog", C["fw_fill"], C["fw_stroke"]),
-        ("L5", "AAA & Two-Tier PKI", "FreeRADIUS 3.2 (VM 102) · 802.1X EAP-TLS · Offline Root + Issuing CA · CRL check_crl=yes · VLAN 20", C["auth_fill"], C["auth_stroke"]),
-        ("L4", "Virtual Wireless Core", "Mininet-WiFi (VM 103) · mac80211_hwsim · wmediumd · hostapd / wpa_supplicant · hwsim0 TLS Sensor", C["wifi_fill"], C["wifi_stroke"]),
-        ("L3", "Virtual Switching & VLAN Fabric", "vmbr0 Transit (172.31.254.0/30, MTU 1460) · vmbr1 VLAN-Aware Bridge (Tags 10-60) · No ens4 Bridging", C["net_fill"], C["net_stroke"]),
-        ("L2", "Hypervisor Layer", "Proxmox VE 9.x on Debian 13 (Trixie) · LVM-thin Storage (No ZFS, No Ceph) · 4 VMs (13.0 GB RAM)", C["pve_fill"], C["pve_stroke"]),
-        ("L1", "Cloud Infrastructure Host", "GCP n2-standard-4 (4 vCPU, 16 GB RAM, 120 GB pd-balanced) · Nested KVM · canIpForward · Cloud NAT", C["gcp_fill"], C["gcp_stroke"]),
+        ("L7", "Monitoring, WIDS & Evidence", "9-module Python WIDS · FastAPI TLS (:8443) · SQLite · Grafana (:3000) · VLAN 60", C["wids_fill"], C["wids_stroke"], [("python.svg", 46), ("fastapi.svg", 46), ("sqlite.svg", 46), ("grafana.svg", 46)]),
+        ("L6", "Enforcement & Segmentation", "pfSense CE 2.8.1 (VM 101) · Default Deny · Inter-VLAN Routing · NAT · DHCP · Syslog", C["fw_fill"], C["fw_stroke"], [("pfsense.svg", 46)]),
+        ("L5", "AAA & Two-Tier PKI", "FreeRADIUS 3.2 (VM 102) · 802.1X EAP-TLS · Offline Root + Issuing CA · CRL · VLAN 20", C["auth_fill"], C["auth_stroke"], [("freeradius.svg", 46), ("openssl.svg", 46)]),
+        ("L4", "Virtual Wireless Core", "Mininet-WiFi (VM 103) · mac80211_hwsim · wmediumd · hostapd · hwsim0 TLS Sensor", C["wifi_fill"], C["wifi_stroke"], [("mininet-wifi.png", 108), ("ubuntu.svg", 46)]),
+        ("L3", "Virtual Switching & VLAN Fabric", "vmbr0 Transit (172.31.254.0/30, MTU 1460) · vmbr1 VLAN-Aware (10-60) · No ens4 Bridge", C["net_fill"], C["net_stroke"], [("debian.svg", 46)]),
+        ("L2", "Hypervisor Layer", "Proxmox VE 9.x on Debian 13 (Trixie) · LVM-thin Storage (No ZFS, No Ceph) · 4 VMs", C["pve_fill"], C["pve_stroke"], [("proxmox.svg", 46), ("debian.svg", 46)]),
+        ("L1", "Cloud Infrastructure Host", "GCP n2-standard-4 (4 vCPU, 16 GB, 120 GB pd-balanced) · Nested KVM · Cloud NAT", C["gcp_fill"], C["gcp_stroke"], [("google-cloud.svg", 46)]),
     ]
     y = 148
-    for code, title, desc, fill, stroke in layers:
-        out.append(f'<rect x="76" y="{y}" width="1448" height="82" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="2.5"/>')
+    for code, title, desc, fill, stroke, icons in layers:
+        out.append(f'<rect x="76" y="{y}" width="1364" height="82" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="2.5"/>')
         out.append(f'<rect x="92" y="{y + 16}" width="76" height="50" rx="8" fill="{stroke}"/>')
         out.append(f'<text x="130" y="{y + 49}" text-anchor="middle" font-family="{FONT_SANS}" font-size="22" font-weight="800" fill="#FFFFFF">{code}</text>')
-        out.append(f'<text x="196" y="{y + 38}" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{C["ink"]}">{esc(title)}</text>')
-        out.append(f'<text x="196" y="{y + 66}" font-family="{FONT_SANS}" font-size="17" fill="{C["ink"]}">{esc(desc)}</text>')
+        out.append(f'<text x="192" y="{y + 38}" font-family="{FONT_SANS}" font-size="22" font-weight="700" fill="{C["ink"]}">{esc(title)}</text>')
+        out.append(f'<text x="192" y="{y + 66}" font-family="{FONT_SANS}" font-size="16" fill="{C["ink"]}">{esc(desc)}</text>')
+        rx = 1424
+        for icon_file, iw in reversed(icons):
+            rx -= iw
+            out.append(embed_logo(icon_file, rx, y + 18, iw, 46, badge=True, pad=5, rx=8, stroke=stroke))
+            rx -= 10
         y += 98
-    # Semantic side flow indicators
-    add_line(out, 1480, 444, 1480, 196, "tel", label="Telemetry", lx=1400, ly=310)
+    # Semantic side telemetry flow in its own clean gutter to the right of all layer bars
+    out.append(f'<path d="M 1440 484 L 1510 484 L 1510 189 L 1442 189" fill="none" stroke="{C["line_tel"]}" stroke-width="3" stroke-dasharray="3 6" marker-end="url(#arr-tel)"/>')
+    out.append(f'<rect x="1456" y="324" width="108" height="26" rx="6" fill="{C["white"]}" stroke="{C["line_tel"]}" stroke-width="1.2"/>')
+    out.append(f'<text x="1510" y="343" text-anchor="middle" font-family="{FONT_SANS}" font-size="16" font-weight="600" fill="{C["line_tel"]}">Telemetry</text>')
     add_legend(out, 840, include_bad=False)
     return save_svg("architecture.svg", out)
 
@@ -288,13 +336,15 @@ def make_gcp_nesting() -> pathlib.Path:
     add_title(out, "GCP Host, Proxmox VE 9, and VM Allocations", "Nested KVM layout on n2-standard-4 (4 vCPU, 16 GB RAM, 120 GB pd-balanced)")
     # Outer GCP container
     out.append(f'<rect x="56" y="142" width="1488" height="546" rx="16" fill="{C["gcp_fill"]}" stroke="{C["gcp_stroke"]}" stroke-width="3"/>')
-    out.append(f'<text x="84" y="178" font-family="{FONT_SANS}" font-size="21" font-weight="700" fill="{C["gcp_stroke"]}">GCP n2-standard-4 (4 vCPU · 16 GB RAM · 120 GB pd-balanced · Nested KVM · canIpForward · No Public IP)</text>')
+    out.append(embed_logo("google-cloud.svg", 82, 152, 42, 42, badge=True, pad=4, rx=8, stroke=C["gcp_stroke"]))
+    out.append(f'<text x="136" y="180" font-family="{FONT_SANS}" font-size="21" font-weight="700" fill="{C["gcp_stroke"]}">GCP n2-standard-4 (4 vCPU · 16 GB RAM · 120 GB pd-balanced · Nested KVM · canIpForward · No Public IP)</text>')
     # IAP + Cloud NAT chips at top right (tall enough for clean vertical padding)
     add_box(out, 1106, 194, 204, 68, C["white"], C["gcp_stroke"], "IAP SSH Only", ["35.235.240.0/20"], title_size=17, line_size=16)
     add_box(out, 1326, 194, 190, 68, C["white"], C["gcp_stroke"], "Cloud NAT", ["L3 egress only"], title_size=17, line_size=16)
     # Inner Proxmox container
     out.append(f'<rect x="84" y="278" width="1432" height="390" rx="14" fill="{C["pve_fill"]}" stroke="{C["pve_stroke"]}" stroke-width="2.5"/>')
-    out.append(f'<text x="112" y="314" font-family="{FONT_SANS}" font-size="20" font-weight="700" fill="{C["pve_stroke"]}">Proxmox VE 9.x on Debian 13 (Trixie) · LVM-thin Storage (No ZFS, No Ceph) · ens4 Terminated at L3</text>')
+    out.append(embed_logo("proxmox.svg", 108, 287, 38, 38, badge=True, pad=4, rx=7, stroke=C["pve_stroke"]))
+    out.append(f'<text x="156" y="313" font-family="{FONT_SANS}" font-size="20" font-weight="700" fill="{C["pve_stroke"]}">Proxmox VE 9.x on Debian 13 (Trixie) · LVM-thin Storage (No ZFS, No Ceph) · ens4 Terminated at L3</text>')
 
     # Host reserve bar
     add_box(
@@ -311,18 +361,28 @@ def make_gcp_nesting() -> pathlib.Path:
         line_size=16,
     )
 
-    # 4 VM cards
+    # 4 VM cards with vendor badges
     vms = [
-        ("VM 101 · VM-PFSENSE-GW", ["pfSense CE 2.8.1", "1 vCPU · 2.0 GB RAM", "16 GB Disk · UFS", "vmbr0 + vmbr1 trunk"], C["fw_fill"], C["fw_stroke"]),
-        ("VM 102 · VM-RADIUS-PKI", ["Ubuntu 22.04 + FR 3.2", "1 vCPU · 1.5 GB RAM", "16 GB Disk · LVM-thin", "VLAN 20 (10.20.20.10)"], C["auth_fill"], C["auth_stroke"]),
-        ("VM 103 · VM-WIFI-CORE", ["Mininet-WiFi + hwsim", "2 vCPU · 5.5 GB RAM", "32 GB Disk · LVM-thin", "Trunk VLAN 10,30,40,50"], C["wifi_fill"], C["wifi_stroke"]),
-        ("VM 104 · VM-WIDS-MON", ["WIDS + API + Grafana", "2 vCPU · 4.0 GB RAM", "28 GB Disk · LVM-thin", "VLAN 60 (10.20.60.10)"], C["wids_fill"], C["wids_stroke"]),
+        ("VM 101 · VM-PFSENSE-GW", ["pfSense CE 2.8.1", "1 vCPU · 2.0 GB RAM", "16 GB Disk · UFS", "vmbr0 + vmbr1 trunk"], C["fw_fill"], C["fw_stroke"], [("pfsense.svg", 42)]),
+        ("VM 102 · VM-RADIUS-PKI", ["Ubuntu 22.04 + FR 3.2", "1 vCPU · 1.5 GB RAM", "16 GB Disk · LVM-thin", "VLAN 20 (10.20.20.10)"], C["auth_fill"], C["auth_stroke"], [("freeradius.svg", 42), ("openssl.svg", 42)]),
+        ("VM 103 · VM-WIFI-CORE", ["Mininet-WiFi + hwsim", "2 vCPU · 5.5 GB RAM", "32 GB Disk · LVM-thin", "Trunk VLAN 10,30,40,50"], C["wifi_fill"], C["wifi_stroke"], [("mininet-wifi.png", 98), ("ubuntu.svg", 42)]),
+        ("VM 104 · VM-WIDS-MON", ["WIDS + API + Grafana", "2 vCPU · 4.0 GB RAM", "28 GB Disk · LVM-thin", "VLAN 60 (10.20.60.10)"], C["wids_fill"], C["wids_stroke"], [("python.svg", 42), ("grafana.svg", 42)]),
     ]
     vx = 112
     vw = 324
     gap = 26
-    for title, lines, fill, stroke in vms:
-        add_box(out, vx, 434, vw, 198, fill, stroke, title, lines, title_size=19, line_size=16)
+    for title, lines, fill, stroke, icons in vms:
+        out.append(f'<rect x="{vx}" y="434" width="{vw}" height="198" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="2.5"/>')
+        total_iw = sum(iw for _, iw in icons) + (len(icons) - 1) * 10
+        ix = vx + (vw - total_iw) / 2
+        for icon_file, iw in icons:
+            out.append(embed_logo(icon_file, ix, 446, iw, 40, badge=True, pad=4, rx=7, stroke=stroke))
+            ix += iw + 10
+        out.append(f'<text x="{vx + vw / 2}" y="514" text-anchor="middle" font-family="{FONT_SANS}" font-size="19" font-weight="700" fill="{C["ink"]}">{esc(title)}</text>')
+        for idx, line in enumerate(lines):
+            out.append(
+                f'<text x="{vx + vw / 2}" y="{544 + idx * 24}" text-anchor="middle" font-family="{FONT_SANS}" font-size="16" fill="{C["ink"]}">{esc(line)}</text>'
+            )
         vx += vw + gap
 
     # Summary strip positioned cleanly inside Proxmox container below VM boxes
@@ -733,6 +793,56 @@ def make_validation() -> pathlib.Path:
     return save_svg("validation.svg", out)
 
 
+def make_tech_stack() -> pathlib.Path:
+    h = 760
+    out = svg_header(h, "V-WISE Technology Stack and Vendor Logos")
+    add_title(out, "V-WISE Technology Stack", "Official open-source and cloud components powering layers L1 through L7 (trademarks belong to their owners)")
+
+    items = [
+        ("google-cloud.svg", "Google Cloud (GCP)", "L1 · Nested-KVM n2-standard-4 host", C["gcp_fill"], C["gcp_stroke"], 56),
+        ("proxmox.svg", "Proxmox VE 9", "L2 · Hypervisor on LVM-thin storage", C["pve_fill"], C["pve_stroke"], 56),
+        ("debian.svg", "Debian 13 (Trixie)", "L2/L3 · Base OS for Proxmox & bridges", C["net_fill"], C["net_stroke"], 56),
+        ("ubuntu.svg", "Ubuntu 22.04 LTS", "L4/L5/L7 · Guest OS for VMs 102-104", C["fw_fill"], C["fw_stroke"], 56),
+        ("pfsense.svg", "pfSense CE 2.8.1", "L6 · Firewall, NAT, DHCP, syslog", C["fw_fill"], C["fw_stroke"], 56),
+        ("freeradius.svg", "FreeRADIUS 3.2", "L5 · 802.1X EAP-TLS AAA server", C["auth_fill"], C["auth_stroke"], 58),
+        ("openssl.svg", "OpenSSL 3.x", "L5 · Two-tier PKI, certs, and CRLs", C["auth_fill"], C["auth_stroke"], 88),
+        ("mininet-wifi.png", "Mininet-WiFi", "L4 · mac80211_hwsim + wmediumd", C["wifi_fill"], C["wifi_stroke"], 148),
+        ("python.svg", "Python 3.10+", "L7 · Nine-module WIDS & hwsim sensor", C["wids_fill"], C["wids_stroke"], 56),
+        ("fastapi.svg", "FastAPI", "L7 · TLS :8443 Evidence API", C["wids_fill"], C["wids_stroke"], 56),
+        ("sqlite.svg", "SQLite 3", "L7 · Hash-chained event store", C["net_fill"], C["net_stroke"], 56),
+        ("grafana.svg", "Grafana OSS", "L7 · Read-only dashboards (:3000)", C["fw_fill"], C["fw_stroke"], 56),
+    ]
+
+    cols = 4
+    cw = 352
+    ch = 166
+    gx = 26
+    gy = 24
+    start_x = 56
+    start_y = 148
+    for idx, (icon, name, role, fill, stroke, iw) in enumerate(items):
+        r = idx // cols
+        c = idx % cols
+        x = start_x + c * (cw + gx)
+        y = start_y + r * (ch + gy)
+        out.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="2.5"/>')
+        bx = x + (cw - (iw + 20)) / 2
+        out.append(embed_logo(icon, bx, y + 18, iw + 20, 68, badge=True, pad=7, rx=10, stroke=stroke))
+        out.append(
+            f'<text x="{x + cw / 2}" y="{y + 116}" text-anchor="middle" font-family="{FONT_SANS}" font-size="20" font-weight="700" fill="{C["ink"]}">{esc(name)}</text>'
+        )
+        out.append(
+            f'<text x="{x + cw / 2}" y="{y + 144}" text-anchor="middle" font-family="{FONT_SANS}" font-size="16" fill="{C["muted"]}">{esc(role)}</text>'
+        )
+
+    out.append(
+        f'<text x="800" y="726" text-anchor="middle" font-family="{FONT_SANS}" font-size="16" fill="{C["muted"]}">'
+        "Third-party logos remain the property of their respective owners — see docs/assets/CREDITS.md for sources and licenses."
+        "</text>"
+    )
+    return save_svg("tech-stack.svg", out)
+
+
 def export_pngs(svg_paths: list[pathlib.Path]) -> None:
     rsvg = r"C:\msys64\ucrt64\bin\rsvg-convert.exe"
     if not pathlib.Path(rsvg).exists():
@@ -756,6 +866,7 @@ def main() -> int:
         make_pki_chain,
         make_wids_pipeline,
         make_validation,
+        make_tech_stack,
     ]
     svgs = [b() for b in builders]
     print(f"Generated {len(svgs)} SVGs in {ASSETS_DIR}")

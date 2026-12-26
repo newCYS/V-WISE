@@ -36,6 +36,22 @@ REQUIRED_DIAGRAMS = (
     "pki-chain",
     "wids-pipeline",
     "validation",
+    "tech-stack",
+)
+
+REQUIRED_LOGOS = (
+    "google-cloud.svg",
+    "proxmox.svg",
+    "pfsense.svg",
+    "debian.svg",
+    "ubuntu.svg",
+    "openssl.svg",
+    "python.svg",
+    "fastapi.svg",
+    "grafana.svg",
+    "sqlite.svg",
+    "freeradius.svg",
+    "mininet-wifi.png",
 )
 
 SECRET_RE = re.compile(
@@ -169,6 +185,10 @@ def check_diagrams() -> list[str]:
             w = _png_width(png)
             if w < 3200:
                 errors.append(f"Diagram PNG {name}.png width {w} < 3200 px")
+    logos = assets / "logos"
+    for logo in REQUIRED_LOGOS:
+        if not (logos / logo).exists():
+            errors.append(f"Missing vendor logo: docs/assets/logos/{logo}")
     return errors
 
 
