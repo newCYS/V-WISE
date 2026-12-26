@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+<!--
+  STATUS: UNTESTED
+  Sanitized pfSense CE 2.8.1 configuration reference template.
+  Contains NO secrets, NO password hashes, NO certificates, and NO live exports.
+  Apply manually via the pfSense web UI following pfsense/README.md.
+-->
+<pfsense>
+  <version>24.0</version>
+  <system>
+    <hostname>fw-vwise</hostname>
+    <domain>vwise.local</domain>
+    <timezone>Etc/UTC</timezone>
+    <timeservers>time.google.com</timeservers>
+    <disablechecksumoffloading/>
+    <disablesegmentationoffloading/>
+    <disablelargereceiveoffloading/>
+    <webgui>
+      <protocol>https</protocol>
+      <port>443</port>
+    </webgui>
+    <user>
+      <name>admin</name>
+      <bcrypt-hash>CHANGE_ME_SET_INTERACTIVELY_IN_PFSENSE_UI</bcrypt-hash>
+    </user>
+  </system>
+
+  <interfaces>
+    <wan>
+      <if>vtnet0</if>
+      <descr>WAN</descr>
+      <enable/>
+      <ipaddr>172.31.254.2</ipaddr>
+      <subnet>30</subnet>
+      <gateway>VWISE_L1_GW</gateway>
+      <mtu>1460</mtu>
+      <mss>1420</mss>
+    </wan>
+    <opt1>
+      <if>vtnet1.10</if>
+      <descr>MGMT</descr>
+      <enable/>
+      <ipaddr>10.20.10.1</ipaddr>
+      <subnet>24</subnet>
+    </opt1>
+    <opt2>
+      <if>vtnet1.20</if>
+      <descr>AUTH</descr>
+      <enable/>
+      <ipaddr>10.20.20.1</ipaddr>
+      <subnet>24</subnet>
+    </opt2>
+    <opt3>
+      <if>vtnet1.30</if>
+      <descr>CORP</descr>
+      <enable/>
+      <ipaddr>10.20.30.1</ipaddr>
+      <subnet>24</subnet>
+    </opt3>
+    <opt4>
+      <if>vtnet1.40</if>
+      <descr>GUEST</descr>
+      <enable/>
+      <ipaddr>10.20.40.1</ipaddr>
+      <subnet>24</subnet>
+    </opt4>
+    <opt5>
+      <if>vtnet1.50</if>
+      <descr>QUAR</descr>
+      <enable/>
+      <ipaddr>10.20.50.1</ipaddr>
+      <subnet>24</subnet>
+    </opt5>
+    <opt6>
+      <if>vtnet1.60</if>
+      <descr>SEC</descr>
+      <enable/>
+      <ipaddr>10.20.60.1</ipaddr>
+      <subnet>24</subnet>
+    </opt6>
+  </interfaces>
+
+  <vlans>
+    <vlan><if>vtnet1</if><tag>10</tag><descr>MGMT</descr></vlan>
+    <vlan><if>vtnet1</if><tag>20</tag><descr>AUTH</descr></vlan>
+    <vlan><if>vtnet1</if><tag>30</tag><descr>CORP</descr></vlan>
+    <vlan><if>vtnet1</if><tag>40</tag><descr>GUEST</descr></vlan>
+    <vlan><if>vtnet1</if><tag>50</tag><descr>QUAR</descr></vlan>
+    <vlan><if>vtnet1</if><tag>60</tag><descr>SEC</descr></vlan>
+  </vlans>
+
+  <gateways>
+    <gateway_item>
+      <interface>wan</interface>
+      <gateway>172.31.254.1</gateway>
+      <name>VWISE_L1_GW</name>
+      <ipprotocol>inet</ipprotocol>
+      <descr>Proxmox L1 vmbr0 transit</descr>
+    </gateway_item>
+  </gateways>
+
+  <dhcpd>
+    <opt3>
+      <enable/>
+      <range><from>10.20.30.100</from><to>10.20.30.200</to></range>
+      <dnsserver>10.20.30.1</dnsserver>
+      <gateway>10.20.30.1</gateway>
+    </opt3>
+    <opt4>
+      <enable/>
+      <range><from>10.20.40.100</from><to>10.20.40.200</to></range>
+      <dnsserver>10.20.40.1</dnsserver>
+      <gateway>10.20.40.1</gateway>
+    </opt4>
+    <opt5>
+      <enable/>
+      <range><from>10.20.50.100</from><to>10.20.50.150</to></range>
+      <dnsserver>10.20.50.1</dnsserver>
+      <gateway>10.20.50.1</gateway>
+    </opt5>
+  </dhcpd>
+
+  <syslog>
+    <enable/>
+    <logformat>rfc5424</logformat>
+    <remoteserver>10.20.60.10:514</remoteserver>
+    <filter/>
+    <dhcp/>
+    <system/>
+  </syslog>
+
+  <aliases>
+    <alias>
+      <name>RFC1918_ALL</name>
+      <type>network</type>
+      <address>10.0.0.0/8 172.16.0.0/12 192.168.0.0/16</address>
+    </alias>
+    <alias>
+      <name>CORP_DENY_INTERNAL</name>
+      <type>network</type>
+      <address>10.20.10.0/24 10.20.20.0/24 10.20.40.0/24 10.20.50.0/24 10.20.60.0/24 172.31.254.0/30</address>
+    </alias>
+    <alias>
+      <name>WIDS_HOST</name>
+      <type>host</type>
+      <address>10.20.60.10</address>
+    </alias>
+  </aliases>
+
+  <nat>
+    <outbound>
+      <mode>automatic</mode>
+    </outbound>
+  </nat>
+
+  <unbound>
+    <enable/>
+    <forwarding/>
+    <active_interface>opt1,opt2,opt3,opt4,opt6</active_interface>
+  </unbound>
+
+  <!--
+    Firewall filter rules are omitted from this snippet to avoid accidental copy-paste drift.
+    Create them top-down in the pfSense GUI using pfsense/rules.yaml as the single source of truth.
+  -->
+</pfsense>

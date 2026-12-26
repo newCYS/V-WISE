@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" role="img" aria-label="V-WISE Two-Tier OpenSSL PKI Chain and CRL">
+<defs>
+  <marker id="arr-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/></marker>
+  <marker id="arr-auth" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/></marker>
+  <marker id="arr-tel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/></marker>
+  <marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/></marker>
+  <linearGradient id="hero-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0B1220"/>
+    <stop offset="60%" stop-color="#111C35"/>
+    <stop offset="100%" stop-color="#0F2942"/>
+  </linearGradient>
+</defs>
+<rect x="2" y="2" width="1596" height="796" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+<text x="56" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#0F172A">Two-Tier OpenSSL PKI Hierarchy and Test Fixtures</text>
+<text x="56" y="98" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#475569">Offline Root CA, online Issuing CA, serverAuth/clientAuth leaves, CRL, and negative certs</text>
+<line x1="56" y1="118" x2="1544" y2="118" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="550" y="146" width="500" height="96" rx="12" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.5"/>
+<text x="800.0" y="175.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" fill="#0F172A">V-WISE Root CA (Offline)</text>
+<text x="800.0" y="209.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">ECDSA P-384 / SHA-384 · 10 years · pathlen:1</text>
+<text x="800.0" y="233.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">AES-256 encrypted key stored offline</text>
+<line x1="800" y1="242" x2="800" y2="294" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<rect x="820.0" y="252.0" width="72.0" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#15803D" stroke-width="1"/>
+<text x="856.0" y="270.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">Signs</text>
+<rect x="520" y="296" width="560" height="96" rx="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+<text x="800.0" y="325.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" fill="#0F172A">V-WISE Issuing CA</text>
+<text x="800.0" y="359.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">ECDSA P-384 / SHA-384 · 5 years · pathlen:0</text>
+<text x="800.0" y="383.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Issues serverAuth, clientAuth, and CRL</text>
+<rect x="96" y="466" width="360" height="118" rx="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+<text x="276.0" y="493.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">FreeRADIUS Server Cert</text>
+<text x="276.0" y="527.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">CN: radius.vwise.local</text>
+<text x="276.0" y="551.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">SAN: DNS:radius.vwise.local</text>
+<text x="276.0" y="575.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">EKU: serverAuth · 2 years</text>
+<rect x="512" y="466" width="310" height="118" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5"/>
+<text x="667.0" y="493.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Valid Client Cert</text>
+<text x="667.0" y="527.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">CN: STA-EMP-01</text>
+<text x="667.0" y="551.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">EKU: clientAuth · 1 year</text>
+<text x="667.0" y="575.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Accepted in W-01</text>
+<rect x="878" y="466" width="310" height="118" rx="12" fill="#FCE7F3" stroke="#BE185D" stroke-width="2.5"/>
+<text x="1033.0" y="493.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">WIDS API TLS Cert</text>
+<text x="1033.0" y="527.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">CN: wids.vwise.local</text>
+<text x="1033.0" y="551.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">SAN: DNS + IP:10.20.60.10</text>
+<text x="1033.0" y="575.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">EKU: serverAuth · :8443</text>
+<rect x="1244" y="466" width="290" height="118" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+<text x="1389.0" y="493.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Issuing CA CRL</text>
+<text x="1389.0" y="527.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">check_crl = yes</text>
+<text x="1389.0" y="551.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">check_all_crl = yes</text>
+<text x="1389.0" y="575.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">openssl rehash crl/</text>
+<line x1="660" y1="392" x2="276" y2="464" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<line x1="760" y1="392" x2="667" y2="464" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<line x1="850" y1="392" x2="1033" y2="464" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<line x1="960" y1="392" x2="1389" y2="464" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="3 6" marker-end="url(#arr-tel)"/>
+<rect x="1146.2" y="398.0" width="103.5" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#0284C7" stroke-width="1"/>
+<text x="1198.0" y="416.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0284C7">Publishes</text>
+<text x="96" y="618" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#DC2626">NEGATIVE TEST CERTIFICATES (pki/make-test-certs.sh):</text>
+<rect x="96" y="636" width="336" height="66" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="264.0" y="661.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">STA-EXPIRED-01</text>
+<text x="264.0" y="695.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Past validity window (W-02)</text>
+<rect x="458" y="636" width="336" height="66" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="626.0" y="661.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">STA-SELF-01</text>
+<text x="626.0" y="695.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Self-signed untrusted (W-02)</text>
+<rect x="820" y="636" width="336" height="66" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="988.0" y="661.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">STA-WRONGCA-01</text>
+<text x="988.0" y="695.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Signed by Rogue CA (W-02/11)</text>
+<rect x="1182" y="636" width="336" height="66" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="1350.0" y="661.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">STA-REVOKED-01</text>
+<text x="1350.0" y="695.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Listed in Issuing CRL (W-03)</text>
+<rect x="56" y="728" width="1488" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="80" y="760" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#475569">LEGEND:</text>
+<line x1="190" y1="754" x2="248" y2="754" stroke="#1E293B" stroke-width="3"/>
+<text x="260" y="760" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1E293B">Data (solid)</text>
+<line x1="520" y1="754" x2="578" y2="754" stroke="#15803D" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="590" y="760" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">Authentication (dashed)</text>
+<line x1="850" y1="754" x2="908" y2="754" stroke="#0284C7" stroke-width="3" stroke-dasharray="3 6"/>
+<text x="920" y="760" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0284C7">Telemetry (dotted)</text>
+<line x1="1180" y1="754" x2="1238" y2="754" stroke="#DC2626" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="1250" y="760" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#DC2626">Blocked / Hostile (red)</text>
+</svg>

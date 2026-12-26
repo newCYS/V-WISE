@@ -1,0 +1,16 @@
+# STATUS: UNTESTED
+# Run on: VM-WIFI-CORE (/etc/systemd/system/vwise-wifi-core.service)
+[Unit]
+Description=V-WISE Virtual Wireless Core (Mininet-WiFi + mac80211_hwsim)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/vwise/vwise.env
+ExecStart=/usr/bin/python3 /opt/v-wise/wifi-core/topology.py --wpa-profile ${WPA_PROFILE}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

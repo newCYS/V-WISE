@@ -1,0 +1,17 @@
+# STATUS: UNTESTED
+# AP-GUEST-01 profile: WPA3-SAE with client isolation on VLAN 40.
+# Strict hostapd syntax: one key=value per line; comments only on their own lines.
+interface=${AP_GUEST_IFACE}
+driver=nl80211
+ssid=VWISE-GUEST
+bssid=02:00:00:00:10:02
+hw_mode=g
+channel=11
+wpa=2
+wpa_key_mgmt=SAE
+rsn_pairwise=CCMP
+ieee80211w=2
+sae_pwe=2
+ap_isolate=1
+sae_password=${GUEST_SAE_PASSPHRASE}
+bridge=${AP_GUEST_BRIDGE}

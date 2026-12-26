@@ -1,0 +1,13 @@
+# STATUS: UNTESTED
+# FreeRADIUS 3.2 mods-config/files/authorize
+#
+# Default V-WISE mode uses static per-SSID VLAN bridging on VM-WIFI-CORE.
+# Rejected stations receive Access-Reject (no port, no IP address).
+# VLAN 50 applies ONLY when an Access-Accept explicitly carries Tunnel-Private-Group-Id = "50".
+# Optional RFC 3580 dynamic VLAN assignment attributes are returned on Access-Accept below.
+
+DEFAULT
+    Tunnel-Type := VLAN,
+    Tunnel-Medium-Type := IEEE-802,
+    Tunnel-Private-Group-Id := "30",
+    Fall-Through = no

@@ -1,0 +1,29 @@
+# STATUS: UNTESTED
+# FreeRADIUS 3.2 mods-enabled/eap — EAP-TLS only, CRL enforced, TLS session cache disabled.
+eap {
+    default_eap_type = tls
+    timer_expire = 60
+    ignore_unknown_eap_types = no
+    max_sessions = ${max_requests}
+
+    tls-config tls-vwise {
+        private_key_file = ${certdir}/vwise/radius.vwise.local.key
+        certificate_file = ${certdir}/vwise/radius.vwise.local.crt
+        ca_file = ${certdir}/vwise/vwise-ca-chain.pem
+        ca_path = ${certdir}/vwise/crl
+        check_crl = yes
+        check_all_crl = yes
+        tls_min_version = "1.2"
+        cipher_list = "ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384"
+        cache {
+            enable = no
+        }
+        verify {
+        }
+        virtual_server = "check-eap-tls"
+    }
+
+    tls {
+        tls = tls-vwise
+    }
+}

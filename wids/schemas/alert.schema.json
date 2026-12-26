@@ -1,0 +1,9 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://vwise.local/schemas/alert.schema.json","title":"V-WISE alert","type":"object","additionalProperties":false,
+"required":["schema_version","alert_id","ts_utc","type","severity","summary"],
+"properties":{"schema_version":{"const":1},"alert_id":{"type":"string"},"ts_utc":{"type":"string","format":"date-time"},
+"type":{"enum":["ROGUE_AP","EVIL_TWIN","AP_IDENTITY_ANOMALY","RSN_DOWNGRADE","UNPROTECTED_MGMT_ON_PMF_BSS","DEAUTH_RATE_ANOMALY","UNAUTH_STATION","AUTH_FAIL_BURST","CERT_REJECTED","CERT_REVOKED_USE","RADIUS_UNAVAILABLE","GUEST_LATERAL_ATTEMPT","QUARANTINE_EGRESS_ATTEMPT","PIPELINE_FAULT"]},
+"severity":{"enum":["LOW","MEDIUM","HIGH","CRITICAL"]},"summary":{"type":"string"},
+"bssid":{"type":["string","null"]},"ssid":{"type":["string","null"]},"channel":{"type":["integer","null"]},"sta_mac":{"type":["string","null"]},
+"first_seen":{"type":"string","format":"date-time"},"last_seen":{"type":"string","format":"date-time"},"count":{"type":"integer","minimum":1},
+"incident_id":{"type":["string","null"]},"test_id":{"type":["string","null"]},"event_ids":{"type":"array","items":{"type":"string"}},
+"recommended_action":{"type":["string","null"]},"detail":{"type":"object"}}}

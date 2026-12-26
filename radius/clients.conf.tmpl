@@ -1,0 +1,19 @@
+# STATUS: UNTESTED
+# FreeRADIUS 3.2 clients.conf template
+# Replace ${RADIUS_SHARED_SECRET} at deploy time via radius/install.sh (never commit real secrets).
+
+client ap-corp-01 {
+    ipaddr = 10.20.10.10
+    secret = ${RADIUS_SHARED_SECRET}
+    shortname = AP-CORP-01
+    nas_type = other
+    require_message_authenticator = yes
+}
+
+client localhost {
+    ipaddr = 127.0.0.1
+    secret = ${RADIUS_SHARED_SECRET}
+    shortname = localhost
+    nas_type = other
+    require_message_authenticator = yes
+}

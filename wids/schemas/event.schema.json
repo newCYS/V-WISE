@@ -1,0 +1,13 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://vwise.local/schemas/event.schema.json","title":"V-WISE normalized event","type":"object","additionalProperties":false,
+"required":["schema_version","event_id","ts_utc","ingest_ts_utc","source","type","prev_hash","hash"],
+"properties":{"schema_version":{"const":1},"event_id":{"type":"string","pattern":"^[0-9A-HJKMNP-TV-Z]{26}$"},
+"ts_utc":{"type":"string","format":"date-time"},"ingest_ts_utc":{"type":"string","format":"date-time"},
+"source":{"enum":["dot11","radius","pfsense","dhcp","hostapd","system"]},
+"type":{"type":"string","pattern":"^[a-z0-9_]+\\.[a-z0-9_]+$"},
+"sta_mac":{"type":["string","null"],"pattern":"^([0-9a-f]{2}:){5}[0-9a-f]{2}$"},
+"bssid":{"type":["string","null"],"pattern":"^([0-9a-f]{2}:){5}[0-9a-f]{2}$"},
+"ssid":{"type":["string","null"]},"channel":{"type":["integer","null"]},"vlan":{"type":["integer","null"]},
+"src_ip":{"type":["string","null"]},"dst_ip":{"type":["string","null"]},
+"test_id":{"type":["string","null"],"pattern":"^W-(0[1-9]|1[0-2])$"},
+"detail":{"type":"object"},"raw_ref":{"type":["object","null"]},
+"prev_hash":{"type":"string","pattern":"^[0-9a-f]{64}$"},"hash":{"type":"string","pattern":"^[0-9a-f]{64}$"}}}

@@ -1,0 +1,59 @@
+{
+  "uid": "vwise-overview",
+  "title": "V-WISE Overview",
+  "tags": ["vwise", "overview"],
+  "style": "dark",
+  "timezone": "utc",
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "templating": {
+    "list": [
+      { "name": "test_id", "type": "textbox", "query": "", "current": { "text": "", "value": "" } },
+      { "name": "sta_mac", "type": "textbox", "query": "", "current": { "text": "", "value": "" } }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Auth Accept vs Reject (1m bins)",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "vwise-sqlite" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        { "refId": "A", "rawQueryText": "SELECT minute_utc AS time, accept_count, reject_count FROM v_auth_1m ORDER BY minute_utc ASC LIMIT 120;" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Active Alerts by Severity",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "vwise-sqlite" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        { "refId": "A", "rawQueryText": "SELECT severity, COUNT(*) AS count FROM v_alerts_open GROUP BY severity;" }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "Rogue / Evil-Twin Alerts",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "vwise-sqlite" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        { "refId": "A", "rawQueryText": "SELECT ts_utc, type, bssid, ssid, channel, severity, test_id FROM v_alerts_open WHERE type IN ('EVIL_TWIN', 'ROGUE_AP', 'AP_IDENTITY_ANOMALY', 'RSN_DOWNGRADE') LIMIT 100;" }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "barchart",
+      "title": "pfSense Blocks by VLAN",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "vwise-sqlite" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        { "refId": "A", "rawQueryText": "SELECT vlan, SUM(block_count) AS blocks FROM v_fw_blocks_1m GROUP BY vlan ORDER BY vlan;" }
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}

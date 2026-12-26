@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880" role="img" aria-label="Virtual Wireless Core Topology">
+<defs>
+  <marker id="arr-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/></marker>
+  <marker id="arr-auth" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/></marker>
+  <marker id="arr-tel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/></marker>
+  <marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/></marker>
+  <linearGradient id="hero-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0B1220"/>
+    <stop offset="60%" stop-color="#111C35"/>
+    <stop offset="100%" stop-color="#0F2942"/>
+  </linearGradient>
+</defs>
+<rect x="2" y="2" width="1596" height="876" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+<text x="56" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#0F172A">Virtual Wireless Topology (VM-WIFI-CORE)</text>
+<text x="56" y="98" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#475569">Mininet-WiFi with mac80211_hwsim, wmediumd, hostapd, wpa_supplicant, and hwsim0 sensor</text>
+<line x1="56" y1="118" x2="1544" y2="118" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="56" y="142" width="1110" height="640" rx="16" fill="#CFFAFE" stroke="#0E7490" stroke-width="2.5"/>
+<text x="84" y="178" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#0E7490">VM-WIFI-CORE (VM 103 · 2 vCPU · 5.5 GB RAM · Trunk VLAN 10,30,40,50 · wmediumd)</text>
+<rect x="96" y="250" width="310" height="146" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5"/>
+<text x="251.0" y="280.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#0F172A">AP-CORP-01</text>
+<text x="251.0" y="314.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">VWISE-CORPORATE</text>
+<text x="251.0" y="338.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">02:00:00:00:10:01</text>
+<text x="251.0" y="362.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Ch 36 · WPA3-Ent 128-bit</text>
+<text x="251.0" y="386.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">PMF req · VLAN 30 · NAS .10</text>
+<rect x="456" y="250" width="310" height="146" rx="12" fill="#FEF9C3" stroke="#A16207" stroke-width="2.5"/>
+<text x="611.0" y="280.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#0F172A">AP-GUEST-01</text>
+<text x="611.0" y="314.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">VWISE-GUEST</text>
+<text x="611.0" y="338.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">02:00:00:00:10:02</text>
+<text x="611.0" y="362.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Ch 11 · WPA3-SAE</text>
+<text x="611.0" y="386.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">ap_isolate=1 · VLAN 40</text>
+<rect x="816" y="250" width="310" height="146" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="971.0" y="279.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">AP-ROGUE-01 (Lab Only)</text>
+<text x="971.0" y="313.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Evil Twin / VWISE-FREE-WIFI</text>
+<text x="971.0" y="337.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">02:00:00:00:99:01</text>
+<text x="971.0" y="361.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Virtual radio only</text>
+<text x="971.0" y="385.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Triggers W-07 Critical alert</text>
+<rect x="96" y="510" width="310" height="118" rx="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+<text x="251.0" y="549.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">STA-EMP-01</text>
+<text x="251.0" y="583.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Valid clientAuth cert</text>
+<text x="251.0" y="607.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">EAP-TLS -&gt; 10.20.30.x</text>
+<rect x="456" y="510" width="310" height="118" rx="12" fill="#FEF9C3" stroke="#A16207" stroke-width="2.5"/>
+<text x="611.0" y="549.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">STA-GUEST-01</text>
+<text x="611.0" y="583.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">WPA3-SAE passphrase</text>
+<text x="611.0" y="607.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">10.20.40.x (isolated)</text>
+<rect x="816" y="510" width="310" height="118" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+<text x="971.0" y="549.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">STA-UNAUTH-01</text>
+<text x="971.0" y="583.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Missing / invalid /</text>
+<text x="971.0" y="607.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">expired / revoked cert</text>
+<rect x="96" y="672" width="1030" height="82" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+<text x="611.0" y="705.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">hwsim0 Passive Frame Sensor (hwsim_sensor.py)</text>
+<text x="611.0" y="739.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Exists only inside VM-WIFI-CORE · Passive sniff (never transmits) · Local PCAP ring buffer · gzip batches over TLS</text>
+<path d="M 251 250 L 251 214 L 1390 214 L 1390 248" fill="none" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<rect x="690" y="198" width="248" height="24" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="1"/>
+<text x="814" y="216" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">RADIUS (VLAN 10 -&gt; 20)</text>
+<line x1="251" y1="510" x2="251" y2="398" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<rect x="175.5" y="440.0" width="151.0" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#15803D" stroke-width="1"/>
+<text x="251.0" y="458.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">802.1X EAP-TLS</text>
+<line x1="611" y1="510" x2="611" y2="398" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-data)"/>
+<rect x="564.0" y="466.0" width="94.0" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#1E293B" stroke-width="1"/>
+<text x="611.0" y="484.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1E293B">WPA3-SAE</text>
+<line x1="880" y1="510" x2="390" y2="398" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#arr-bad)"/>
+<rect x="716.5" y="422.0" width="151.0" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#DC2626" stroke-width="1"/>
+<text x="792.0" y="440.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#DC2626">Reject / No IP</text>
+<path d="M 1126 324 L 1146 324 L 1146 710 L 1128 710" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="3 6" marker-end="url(#arr-tel)"/>
+<rect x="1038" y="446" width="96" height="24" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1"/>
+<text x="1086" y="464" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0284C7">Beacons</text>
+<line x1="251" y1="628" x2="251" y2="670" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="3 6" marker-end="url(#arr-tel)"/>
+<line x1="611" y1="628" x2="611" y2="670" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="3 6" marker-end="url(#arr-tel)"/>
+<line x1="971" y1="628" x2="971" y2="670" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="3 6" marker-end="url(#arr-tel)"/>
+<rect x="1236" y="250" width="308" height="134" rx="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+<text x="1390.0" y="285.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">FreeRADIUS 3.2</text>
+<text x="1390.0" y="319.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">VM-RADIUS-PKI (VLAN 20)</text>
+<text x="1390.0" y="343.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">10.20.20.10:1812/1813</text>
+<text x="1390.0" y="367.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">EAP-TLS + CRL check</text>
+<rect x="1236" y="646" width="308" height="128" rx="12" fill="#FCE7F3" stroke="#BE185D" stroke-width="2.5"/>
+<text x="1390.0" y="678.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">WIDS Evidence API</text>
+<text x="1390.0" y="712.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">VM-WIDS-MON (VLAN 60)</text>
+<text x="1390.0" y="736.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">https://10.20.60.10:8443</text>
+<text x="1390.0" y="760.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Bearer Auth · CA-pinned TLS</text>
+<line x1="1126" y1="712" x2="1234" y2="712" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="3 6" marker-end="url(#arr-tel)"/>
+<rect x="1162.0" y="674.0" width="72.0" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#0284C7" stroke-width="1"/>
+<text x="1198.0" y="692.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0284C7">TLS</text>
+<rect x="56" y="804" width="1488" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="80" y="836" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#475569">LEGEND:</text>
+<line x1="190" y1="830" x2="248" y2="830" stroke="#1E293B" stroke-width="3"/>
+<text x="260" y="836" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1E293B">Data (solid)</text>
+<line x1="520" y1="830" x2="578" y2="830" stroke="#15803D" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="590" y="836" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">Authentication (dashed)</text>
+<line x1="850" y1="830" x2="908" y2="830" stroke="#0284C7" stroke-width="3" stroke-dasharray="3 6"/>
+<text x="920" y="836" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0284C7">Telemetry (dotted)</text>
+<line x1="1180" y1="830" x2="1238" y2="830" stroke="#DC2626" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="1250" y="836" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#DC2626">Blocked / Hostile (red)</text>
+</svg>

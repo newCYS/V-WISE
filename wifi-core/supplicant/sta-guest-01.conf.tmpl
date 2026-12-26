@@ -1,0 +1,14 @@
+# STATUS: UNTESTED
+# STA-GUEST-01 wpa_supplicant template: WPA3-SAE guest client.
+ctrl_interface=/var/run/wpa_supplicant
+ap_scan=1
+
+network={
+    ssid="VWISE-GUEST"
+    key_mgmt=SAE
+    pairwise=CCMP
+    group=CCMP
+    ieee80211w=2
+    sae_pwe=2
+    psk="${GUEST_SAE_PASSPHRASE}"
+}

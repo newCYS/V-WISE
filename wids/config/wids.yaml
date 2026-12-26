@@ -1,0 +1,26 @@
+# V-WISE WIDS runtime configuration [PROPOSED]
+listen_host: "10.20.60.10"
+listen_port: 8443
+tls:
+  cert_file: "/etc/vwise/pki/wids.vwise.local.crt"
+  key_file: "/etc/vwise/pki/wids.vwise.local.key"
+  ca_file: "/etc/vwise/pki/vwise-ca-chain.pem"
+db_path: "/var/lib/vwise/wids.db"
+evidence_dir: "/var/lib/vwise/evidence"
+pcap_ring_dir: "/var/lib/vwise/pcap_ring"
+pcap_ring_max_bytes: 4294967296
+inventory_path: "wids/config/ap_inventory.yaml"
+inventory_sig_path: "wids/config/ap_inventory.yaml.sig"
+inventory_pub_path: "wids/config/inventory.pub"
+policy_path: "wids/config/policy.yaml"
+tokens_path: "/etc/vwise/api_tokens.yaml"
+staged_low_mem: false
+mode: "full"
+beacon_sample_s: 30
+max_events_batch: 1000
+max_frames_batch_bytes: 5242880
+rate_limit_per_min: 600
+log_sources:
+  radius: "/var/log/vwise/radius.log"
+  pfsense: "/var/log/vwise/pfsense.log"
+  wificore: "/var/log/vwise/wificore.log"

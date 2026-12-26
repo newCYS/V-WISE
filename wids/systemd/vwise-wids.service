@@ -1,0 +1,22 @@
+# STATUS: UNTESTED
+# Run on: VM-WIDS-MON (10.20.60.10, /etc/systemd/system/vwise-wids.service)
+[Unit]
+Description=V-WISE 9-Module Python WIDS and FastAPI Evidence API (TLS :8443)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vwise
+Group=vwise
+EnvironmentFile=/etc/vwise/vwise.env
+WorkingDirectory=/opt/v-wise/wids
+ExecStart=/opt/v-wise/.venv/bin/vwise-wids --config /opt/v-wise/wids/config/wids.yaml
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/vwise /var/log/vwise
+
+[Install]
+WantedBy=multi-user.target

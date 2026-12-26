@@ -1,0 +1,51 @@
+# Secrets, keys, certificates, and PKI state
+*.key
+*.pem
+*.crt
+*.csr
+*.crl
+*.der
+*.p12
+*.pfx
+*.srl
+.env
+.env.local
+secrets/
+pki/work/
+pki/out/
+
+# Raw appliance exports and local databases
+config.xml
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Generated evidence payloads (keep folder README only)
+evidence/*
+!evidence/README.md
+
+# Generated validation reports
+validation/reports/*
+
+# Python build and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

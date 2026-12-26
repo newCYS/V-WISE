@@ -1,0 +1,19 @@
+# STATUS: UNTESTED
+# STA-UNAUTH-01 wpa_supplicant template for negative tests (expired, self-signed, wrong-CA, revoked).
+ctrl_interface=/var/run/wpa_supplicant
+eapol_version=2
+ap_scan=1
+
+network={
+    ssid="VWISE-CORPORATE"
+    key_mgmt=WPA-EAP-SHA256
+    eap=TLS
+    pairwise=CCMP
+    group=CCMP
+    ieee80211w=2
+    identity="${UNAUTH_IDENTITY}"
+    ca_cert="${UNAUTH_CA_CERT}"
+    client_cert="${UNAUTH_CLIENT_CERT}"
+    private_key="${UNAUTH_PRIVATE_KEY}"
+    altsubject_match="DNS:radius.vwise.local"
+}

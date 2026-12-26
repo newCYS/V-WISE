@@ -1,0 +1,19 @@
+# Signed baseline (detached Ed25519 signature: ap_inventory.yaml.sig). [PROPOSED]
+protected_ssids: [VWISE-CORPORATE, VWISE-GUEST]
+aps:
+  - name: AP-CORP-01
+    role: corporate
+    ssid: VWISE-CORPORATE
+    bssid: "02:00:00:00:10:01"
+    channel: 36
+    band: 5GHz
+    oui: "02:00:00"
+    rsn: {akm: [WPA-EAP-SHA256], pairwise: [CCMP], group_mgmt: BIP-CMAC-128, mfpr: true, mfpc: true}
+  - name: AP-GUEST-01
+    role: guest
+    ssid: VWISE-GUEST
+    bssid: "02:00:00:00:10:02"
+    channel: 11
+    band: 2.4GHz
+    oui: "02:00:00"
+    rsn: {akm: [SAE], pairwise: [CCMP], group_mgmt: BIP-CMAC-128, mfpr: true, mfpc: true}

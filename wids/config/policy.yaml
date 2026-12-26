@@ -1,0 +1,19 @@
+m3: {debounce_s: 30}
+m5: {corr_window_s: 10, incident_window_s: 30, idle_close_s: 60, auth_fail_burst: {count: 3, window_s: 60}}
+m6: {deauth_per_10s: 20, alert_cooldown_s: 30}
+severity:
+  EVIL_TWIN: CRITICAL
+  ROGUE_AP: HIGH
+  AP_IDENTITY_ANOMALY: HIGH
+  RSN_DOWNGRADE: HIGH
+  UNPROTECTED_MGMT_ON_PMF_BSS: MEDIUM
+  DEAUTH_RATE_ANOMALY: MEDIUM
+  UNAUTH_STATION: MEDIUM
+  AUTH_FAIL_BURST: MEDIUM
+  CERT_REJECTED: LOW
+  CERT_REVOKED_USE: HIGH
+  RADIUS_UNAVAILABLE: HIGH
+  GUEST_LATERAL_ATTEMPT: HIGH
+  QUARANTINE_EGRESS_ATTEMPT: MEDIUM
+  PIPELINE_FAULT: HIGH
+containment: advisory_only   # no automatic enforcement in baseline

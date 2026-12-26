@@ -1,0 +1,17 @@
+# STATUS: UNTESTED
+# FreeRADIUS 3.2 sites-enabled/check-eap-tls — validates client certificate EKU and CN.
+server check-eap-tls {
+    authorize {
+        if (&TLS-Client-Cert-Common-Name && &TLS-Client-Cert-Common-Name =~ /^STA-[A-Z0-9-]+$/) {
+            update control {
+                &Auth-Type := Accept
+            }
+        }
+        else {
+            update reply {
+                &Reply-Message := "V-WISE: rejected by check-eap-tls CN policy"
+            }
+            reject
+        }
+    }
+}

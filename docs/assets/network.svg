@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" role="img" aria-label="V-WISE Bridges, VLANs, Subnets, and Gateways">
+<defs>
+  <marker id="arr-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/></marker>
+  <marker id="arr-auth" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/></marker>
+  <marker id="arr-tel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/></marker>
+  <marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/></marker>
+  <linearGradient id="hero-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0B1220"/>
+    <stop offset="60%" stop-color="#111C35"/>
+    <stop offset="100%" stop-color="#0F2942"/>
+  </linearGradient>
+</defs>
+<rect x="2" y="2" width="1596" height="836" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+<text x="56" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#0F172A">Virtual Network Fabric: Bridges, VLANs, and Subnets</text>
+<text x="56" y="98" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#475569">L3 termination on ens4 with MASQUERADE; VLAN-aware vmbr1 isolates tags 10-60</text>
+<line x1="56" y1="118" x2="1544" y2="118" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="56" y="152" width="230" height="88" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+<text x="171.0" y="176.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Cloud NAT / Internet</text>
+<text x="171.0" y="210.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Outbound only</text>
+<text x="171.0" y="234.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">No public IP</text>
+<rect x="360" y="152" width="260" height="88" rx="12" fill="#E2E8F0" stroke="#334155" stroke-width="2.5"/>
+<text x="490.0" y="176.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">L1 Host (ens4)</text>
+<text x="490.0" y="210.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">L3 MASQUERADE</text>
+<text x="490.0" y="234.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">MTU 1460 · No Bridge</text>
+<rect x="696" y="152" width="280" height="88" rx="12" fill="#E2E8F0" stroke="#334155" stroke-width="2.5"/>
+<text x="836.0" y="176.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">vmbr0 Transit (/30)</text>
+<text x="836.0" y="210.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">172.31.254.0/30</text>
+<text x="836.0" y="234.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">Host .1 · WAN .2</text>
+<rect x="1060" y="152" width="484" height="88" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+<text x="1302.0" y="176.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">VM-PFSENSE-GW (VM 101)</text>
+<text x="1302.0" y="210.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">vtnet0 WAN .2  |  vtnet1 VLAN trunk</text>
+<text x="1302.0" y="234.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">VirtIO offloads disabled</text>
+<line x1="286" y1="196" x2="358" y2="196" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-data)"/>
+<line x1="620" y1="196" x2="694" y2="196" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-data)"/>
+<rect x="621.0" y="160.0" width="72.0" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#1E293B" stroke-width="1"/>
+<text x="657.0" y="178.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1E293B">NAT</text>
+<line x1="976" y1="196" x2="1058" y2="196" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-data)"/>
+<line x1="1302" y1="240" x2="1302" y2="306" stroke="#1E293B" stroke-width="4"/>
+<rect x="56" y="306" width="1488" height="66" rx="12" fill="#E2E8F0" stroke="#334155" stroke-width="2.5"/>
+<text x="800.0" y="346.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">vmbr1 — VLAN-Aware Linux Bridge (bridge-vids 10-60 · Guests attach here ONLY · Never bridge ens4)</text>
+<line x1="172.0" y1="372" x2="172.0" y2="432" stroke="#6D28D9" stroke-width="3"/>
+<rect x="56" y="434" width="232" height="200" rx="12" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.5"/>
+<text x="172.0" y="490.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">VLAN 10 · MGMT</text>
+<text x="172.0" y="524.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">10.20.10.0/24</text>
+<text x="172.0" y="548.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">GW: 10.20.10.1</text>
+<text x="172.0" y="572.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">Jump: .2</text>
+<text x="172.0" y="596.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">AP NAS: .10</text>
+<line x1="423.0" y1="372" x2="423.0" y2="432" stroke="#15803D" stroke-width="3"/>
+<rect x="307" y="434" width="232" height="200" rx="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+<text x="423.0" y="490.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">VLAN 20 · AUTH</text>
+<text x="423.0" y="524.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">10.20.20.0/24</text>
+<text x="423.0" y="548.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">GW: 10.20.20.1</text>
+<text x="423.0" y="572.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">FreeRADIUS: .10</text>
+<text x="423.0" y="596.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">UDP 1812/1813</text>
+<line x1="674.0" y1="372" x2="674.0" y2="432" stroke="#1D4ED8" stroke-width="3"/>
+<rect x="558" y="434" width="232" height="200" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5"/>
+<text x="674.0" y="490.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">VLAN 30 · CORP</text>
+<text x="674.0" y="524.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">10.20.30.0/24</text>
+<text x="674.0" y="548.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">GW: 10.20.30.1</text>
+<text x="674.0" y="572.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">DHCP .100-.200</text>
+<text x="674.0" y="596.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">AP-CORP-01</text>
+<line x1="925.0" y1="372" x2="925.0" y2="432" stroke="#A16207" stroke-width="3"/>
+<rect x="809" y="434" width="232" height="200" rx="12" fill="#FEF9C3" stroke="#A16207" stroke-width="2.5"/>
+<text x="925.0" y="490.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">VLAN 40 · GUEST</text>
+<text x="925.0" y="524.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">10.20.40.0/24</text>
+<text x="925.0" y="548.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">GW: 10.20.40.1</text>
+<text x="925.0" y="572.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">DHCP .100-.200</text>
+<text x="925.0" y="596.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">AP-GUEST-01</text>
+<line x1="1176.0" y1="372" x2="1176.0" y2="432" stroke="#64748B" stroke-width="3"/>
+<rect x="1060" y="434" width="232" height="200" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="2.5"/>
+<text x="1176.0" y="490.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">VLAN 50 · QUAR</text>
+<text x="1176.0" y="524.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">10.20.50.0/24</text>
+<text x="1176.0" y="548.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">GW: 10.20.50.1</text>
+<text x="1176.0" y="572.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">DHCP .100-.150</text>
+<text x="1176.0" y="596.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">Deny All</text>
+<line x1="1427.0" y1="372" x2="1427.0" y2="432" stroke="#BE185D" stroke-width="3"/>
+<rect x="1311" y="434" width="232" height="200" rx="12" fill="#FCE7F3" stroke="#BE185D" stroke-width="2.5"/>
+<text x="1427.0" y="490.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">VLAN 60 · SEC</text>
+<text x="1427.0" y="524.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">10.20.60.0/24</text>
+<text x="1427.0" y="548.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">GW: 10.20.60.1</text>
+<text x="1427.0" y="572.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">WIDS/API: .10</text>
+<text x="1427.0" y="596.0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="16" fill="#0F172A">:8443 · :3000</text>
+<path d="M 172 634 L 172 662 L 423 662 L 423 636" fill="none" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<rect x="200" y="670" width="196" height="24" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="1"/>
+<text x="298" y="688" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">RADIUS 1812/1813</text>
+<path d="M 455 634 L 455 706 L 1428 706 L 1428 636" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="3 6" marker-end="url(#arr-tel)"/>
+<rect x="780" y="694" width="290" height="24" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1"/>
+<text x="925" y="712" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0284C7">Telemetry :8443 / Syslog :514</text>
+<text x="800" y="748" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#DC2626">Note: Rejected 802.1X stations receive no port and no IP. VLAN 50 applies only to Access-Accept carrying Tunnel-Private-Group-Id=50.</text>
+<rect x="56" y="766" width="1488" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="80" y="798" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#475569">LEGEND:</text>
+<line x1="190" y1="792" x2="248" y2="792" stroke="#1E293B" stroke-width="3"/>
+<text x="260" y="798" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1E293B">Data (solid)</text>
+<line x1="520" y1="792" x2="578" y2="792" stroke="#15803D" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="590" y="798" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">Authentication (dashed)</text>
+<line x1="850" y1="792" x2="908" y2="792" stroke="#0284C7" stroke-width="3" stroke-dasharray="3 6"/>
+<text x="920" y="798" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0284C7">Telemetry (dotted)</text>
+</svg>

@@ -1,0 +1,19 @@
+# Example hashed API token configuration (copy to /etc/vwise/api_tokens.yaml, mode 0600)
+# Format: token_id -> {salt, sha256(salt + ":" + raw_token), scopes}
+tokens:
+  sensor-wificore:
+    salt: "replace-with-16-byte-hex-salt"
+    hash: "replace-with-64-char-hex-sha256"
+    scopes: ["ingest"]
+  shipper-radius:
+    salt: "replace-with-16-byte-hex-salt"
+    hash: "replace-with-64-char-hex-sha256"
+    scopes: ["ingest"]
+  operator-read:
+    salt: "replace-with-16-byte-hex-salt"
+    hash: "replace-with-64-char-hex-sha256"
+    scopes: ["read"]
+  validation-harness:
+    salt: "replace-with-16-byte-hex-salt"
+    hash: "replace-with-64-char-hex-sha256"
+    scopes: ["read", "test"]

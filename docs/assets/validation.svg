@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="V-WISE Validation Scenarios W-01 to W-12 (Expected Pass Conditions)">
+<defs>
+  <marker id="arr-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/></marker>
+  <marker id="arr-auth" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/></marker>
+  <marker id="arr-tel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/></marker>
+  <marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/></marker>
+  <linearGradient id="hero-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0B1220"/>
+    <stop offset="60%" stop-color="#111C35"/>
+    <stop offset="100%" stop-color="#0F2942"/>
+  </linearGradient>
+</defs>
+<rect x="2" y="2" width="1596" height="896" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+<text x="56" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#0F172A">Validation Scenarios W-01 to W-12</text>
+<text x="56" y="98" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#475569">Expected pass conditions grouped by security domain — no live PASS or FAIL results claimed</text>
+<line x1="56" y1="118" x2="1544" y2="118" stroke="#CBD5E1" stroke-width="2"/>
+<text x="56" y="168" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="800" fill="#15803D">AUTHENTICATION &amp; PKI</text>
+<rect x="56" y="184" width="354" height="118" rx="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+<text x="233.0" y="223.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">W-01 · Valid EAP-TLS</text>
+<text x="233.0" y="257.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Expected pass condition:</text>
+<text x="233.0" y="281.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Access-Accept + 10.20.30.x lease</text>
+<rect x="434" y="184" width="354" height="118" rx="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+<text x="611.0" y="223.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">W-02 · Invalid / Expired Cert</text>
+<text x="611.0" y="257.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Expected pass condition:</text>
+<text x="611.0" y="281.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Access-Reject + no IP address</text>
+<rect x="812" y="184" width="354" height="118" rx="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+<text x="989.0" y="223.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">W-03 · Revoked Cert</text>
+<text x="989.0" y="257.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Expected pass condition:</text>
+<text x="989.0" y="281.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">CRL reject reason + WIDS alert</text>
+<rect x="1190" y="184" width="354" height="118" rx="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+<text x="1367.0" y="223.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">W-11 · Untrusted Server Cert</text>
+<text x="1367.0" y="257.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Expected pass condition:</text>
+<text x="1367.0" y="281.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Supplicant aborts before client cert</text>
+<text x="56" y="368" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="800" fill="#B45309">ACCESS CONTROL &amp; SEGMENTATION</text>
+<rect x="56" y="384" width="354" height="118" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+<text x="233.0" y="423.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">W-04 · Unauthorized Station</text>
+<text x="233.0" y="457.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Expected pass condition:</text>
+<text x="233.0" y="481.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">No IP address + no reachability</text>
+<rect x="434" y="384" width="354" height="118" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+<text x="611.0" y="423.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">W-05 · Guest Isolation</text>
+<text x="611.0" y="457.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Expected pass condition:</text>
+<text x="611.0" y="481.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Internal dropped/logged; HTTPS works</text>
+<rect x="812" y="384" width="354" height="118" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+<text x="989.0" y="423.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">W-06 · Corporate Policy</text>
+<text x="989.0" y="457.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Expected pass condition:</text>
+<text x="989.0" y="481.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Allowed flows work; admin dropped</text>
+<rect x="1190" y="384" width="354" height="118" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+<text x="1367.0" y="423.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">W-09 · RADIUS Unavailable</text>
+<text x="1367.0" y="457.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Expected pass condition:</text>
+<text x="1367.0" y="481.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Fail closed + availability alert</text>
+<text x="56" y="568" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="800" fill="#BE185D">DETECTION, CORRELATION &amp; EVIDENCE</text>
+<rect x="56" y="584" width="354" height="118" rx="12" fill="#FCE7F3" stroke="#BE185D" stroke-width="2.5"/>
+<text x="233.0" y="623.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">W-07 · Rogue AP / Evil Twin</text>
+<text x="233.0" y="657.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Expected pass condition:</text>
+<text x="233.0" y="681.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Critical alert &lt;=5s + BSSID/ch/PCAP</text>
+<rect x="434" y="584" width="354" height="118" rx="12" fill="#FCE7F3" stroke="#BE185D" stroke-width="2.5"/>
+<text x="611.0" y="623.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">W-08 · AP Identity Anomaly</text>
+<text x="611.0" y="657.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Expected pass condition:</text>
+<text x="611.0" y="681.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Channel, BSSID, or PMF drift alert</text>
+<rect x="812" y="584" width="354" height="118" rx="12" fill="#FCE7F3" stroke="#BE185D" stroke-width="2.5"/>
+<text x="989.0" y="623.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">W-10 · Event Correlation</text>
+<text x="989.0" y="657.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Expected pass condition:</text>
+<text x="989.0" y="681.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">MAC + reject + drop under 1 incident &lt;=10s</text>
+<rect x="1190" y="584" width="354" height="118" rx="12" fill="#FCE7F3" stroke="#BE185D" stroke-width="2.5"/>
+<text x="1367.0" y="623.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">W-12 · Evidence Integrity</text>
+<text x="1367.0" y="657.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Expected pass condition:</text>
+<text x="1367.0" y="681.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Bundle SHA-256 verify + Grafana counts</text>
+<text x="800" y="772" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#475569">Run on a built lab with: make validate  (executes validation/run_all.sh and saves SHA-256 hashed artifacts under evidence/).</text>
+<rect x="56" y="816" width="1488" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="80" y="848" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#475569">LEGEND:</text>
+<line x1="190" y1="842" x2="248" y2="842" stroke="#1E293B" stroke-width="3"/>
+<text x="260" y="848" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1E293B">Data (solid)</text>
+<line x1="520" y1="842" x2="578" y2="842" stroke="#15803D" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="590" y="848" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">Authentication (dashed)</text>
+<line x1="850" y1="842" x2="908" y2="842" stroke="#0284C7" stroke-width="3" stroke-dasharray="3 6"/>
+<text x="920" y="848" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0284C7">Telemetry (dotted)</text>
+</svg>

@@ -1,0 +1,39 @@
+{
+  "uid": "vwise-pipeline-test-runs",
+  "title": "V-WISE Pipeline & Test Runs",
+  "tags": ["vwise", "pipeline"],
+  "style": "dark",
+  "timezone": "utc",
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "templating": {
+    "list": [
+      { "name": "test_id", "type": "textbox", "query": "", "current": { "text": "", "value": "" } },
+      { "name": "sta_mac", "type": "textbox", "query": "", "current": { "text": "", "value": "" } }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Ingest Latency (ms)",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "vwise-sqlite" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        { "refId": "A", "rawQueryText": "SELECT ingest_ts_utc AS time, source, latency_ms FROM v_ingest_latency LIMIT 200;" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Validation Test Runs (W-01..W-12)",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "vwise-sqlite" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        { "refId": "A", "rawQueryText": "SELECT run_id, test_id, status, started_utc, ended_utc, bundle_id, bundle_hash FROM v_test_runs LIMIT 50;" }
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}

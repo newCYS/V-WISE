@@ -1,0 +1,60 @@
+# STATUS: UNTESTED (workflow has not yet been executed on GitHub Actions)
+name: V-WISE CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gitleaks:
+    name: Secret scan (full history)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout full git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          GITLEAKS_VERSION="8.21.2"
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin gitleaks
+          gitleaks version
+      - name: Run gitleaks across full history
+        run: gitleaks detect --source . --redact --verbose
+
+  lint-and-test:
+    name: Lint, compile, test, and repo checks
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install system tools (shellcheck, openssl)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck openssl
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "wids[dev]"
+      - name: Check shell scripts with shellcheck
+        run: find . -name '*.sh' -not -path './.venv/*' -print0 | xargs -0 shellcheck
+      - name: Compile Python sources
+        run: python -m compileall -q wids wifi-core pfsense radius pki docs/assets/src scripts
+      - name: Lint Python with ruff
+        run: ruff check --config wids/pyproject.toml wids wifi-core pfsense radius pki docs/assets/src scripts
+      - name: Check YAML and JSON syntax
+        run: |
+          yamllint -d "{extends: relaxed, rules: {line-length: {max: 160}}}" \
+            wids/config pfsense/rules.yaml monitoring/grafana/provisioning .github/workflows/ci.yml
+          python -c "import json, pathlib; [json.loads(p.read_text(encoding='utf-8')) for p in pathlib.Path('.').rglob('*.json') if '.venv' not in p.parts]"
+      - name: Run offline unit, replay, config, and PKI tests
+        run: |
+          PYTHONPATH=wids/src pytest wids/tests pfsense/tests radius/tests wifi-core/tests pki/tests
+      - name: Run repository policy checks (no tables, secrets, LF, diagrams, PII)
+        run: python scripts/check_repo.py

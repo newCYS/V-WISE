@@ -1,0 +1,283 @@
+# STATUS: UNTESTED (rule specification validated offline by pfsense/verify.py; not applied to a live pfSense VM)
+# Single source of truth for ordered pfSense CE 2.8.1 firewall rules.
+# pfSense evaluates first-match-wins top-to-bottom on the incoming interface.
+version: 1
+wan_interface: vtnet0
+deny_wan_inbound_pass: true
+
+aliases:
+  RFC1918_ALL:
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+  CORP_DENY_INTERNAL:
+    - 10.20.10.0/24
+    - 10.20.20.0/24
+    - 10.20.40.0/24
+    - 10.20.50.0/24
+    - 10.20.60.0/24
+    - 172.31.254.0/30
+  WIDS_HOST:
+    - 10.20.60.10
+  NTP_SERVERS:
+    - time.google.com
+  ADMIN_PORTS:
+    - 22
+    - 80
+    - 443
+    - 3000
+    - 8006
+    - 8443
+
+interfaces:
+  vtnet0:
+    name: WAN
+    rules: []
+
+  vtnet1.10:
+    name: MGMT
+    rules:
+      - id: PF-10-01
+        action: pass
+        src: "10.20.10.10"
+        dst: "10.20.20.10"
+        proto: udp
+        ports: [1812, 1813]
+        log: true
+        description: "AP-CORP-01 to FreeRADIUS auth and accounting"
+      - id: PF-10-02
+        action: pass
+        src: "10.20.10.10"
+        dst: "10.20.60.10"
+        proto: tcp
+        ports: [8443]
+        log: false
+        description: "hwsim0 frame sensor TLS upload to WIDS API"
+      - id: PF-10-03
+        action: pass
+        src: "10.20.10.10"
+        dst: "10.20.60.10"
+        proto: any
+        ports: [514]
+        log: false
+        description: "hostapd and Wi-Fi core syslog to WIDS"
+      - id: PF-10-04
+        action: pass
+        src: "10.20.10.2"
+        dst: "10.20.10.1,10.20.20.10,10.20.60.10"
+        proto: tcp
+        ports: [22, 443, 3000, 8006, 8443]
+        log: true
+        description: "L1 jump host administrative access"
+      - id: PF-10-05
+        action: pass
+        src: "10.20.10.0/24"
+        dst: "10.20.10.1"
+        proto: any
+        ports: [53]
+        log: false
+        description: "MGMT DNS to gateway"
+      - id: PF-10-06
+        action: pass
+        src: "10.20.10.0/24"
+        dst: "NTP_SERVERS"
+        proto: udp
+        ports: [123]
+        log: false
+        description: "MGMT NTP sync"
+      - id: PF-10-07
+        action: pass
+        src: "10.20.10.0/24"
+        dst: "!RFC1918_ALL"
+        proto: tcp
+        ports: [80, 443]
+        log: false
+        description: "MGMT OS package updates"
+      - id: PF-10-99
+        action: block
+        src: "any"
+        dst: "any"
+        proto: any
+        ports: []
+        log: true
+        description: "MGMT explicit default deny"
+
+  vtnet1.20:
+    name: AUTH
+    rules:
+      - id: PF-20-01
+        action: pass
+        src: "10.20.20.10"
+        dst: "10.20.60.10"
+        proto: tcp
+        ports: [8443]
+        log: false
+        description: "FreeRADIUS telemetry upload to WIDS API"
+      - id: PF-20-02
+        action: pass
+        src: "10.20.20.10"
+        dst: "10.20.60.10"
+        proto: any
+        ports: [514]
+        log: false
+        description: "FreeRADIUS structured syslog to WIDS"
+      - id: PF-20-03
+        action: pass
+        src: "10.20.20.0/24"
+        dst: "10.20.20.1"
+        proto: any
+        ports: [53]
+        log: false
+        description: "AUTH DNS to gateway"
+      - id: PF-20-04
+        action: pass
+        src: "10.20.20.0/24"
+        dst: "NTP_SERVERS"
+        proto: udp
+        ports: [123]
+        log: false
+        description: "AUTH NTP sync"
+      - id: PF-20-05
+        action: pass
+        src: "10.20.20.0/24"
+        dst: "!RFC1918_ALL"
+        proto: tcp
+        ports: [80, 443]
+        log: false
+        description: "AUTH OS package updates"
+      - id: PF-20-99
+        action: block
+        src: "any"
+        dst: "any"
+        proto: any
+        ports: []
+        log: true
+        description: "AUTH explicit default deny"
+
+  vtnet1.30:
+    name: CORP
+    rules:
+      - id: PF-30-01
+        action: block
+        src: "10.20.30.0/24"
+        dst: "CORP_DENY_INTERNAL"
+        proto: any
+        ports: []
+        log: true
+        description: "CORP deny all other internal VLANs and transit (MUST precede allow rules)"
+      - id: PF-30-02
+        action: block
+        src: "10.20.30.0/24"
+        dst: "10.20.30.1"
+        proto: tcp
+        ports: [22, 80, 443]
+        log: true
+        description: "CORP deny pfSense admin UI and SSH on gateway"
+      - id: PF-30-03
+        action: pass
+        src: "10.20.30.0/24"
+        dst: "10.20.30.1"
+        proto: any
+        ports: [53]
+        log: false
+        description: "CORP DNS to gateway"
+      - id: PF-30-04
+        action: pass
+        src: "10.20.30.0/24"
+        dst: "!RFC1918_ALL"
+        proto: tcp
+        ports: [80, 443]
+        log: true
+        description: "CORP outbound web egress"
+      - id: PF-30-99
+        action: block
+        src: "any"
+        dst: "any"
+        proto: any
+        ports: []
+        log: true
+        description: "CORP explicit default deny"
+
+  vtnet1.40:
+    name: GUEST
+    rules:
+      - id: PF-40-01
+        action: pass
+        src: "10.20.40.0/24"
+        dst: "10.20.40.1"
+        proto: any
+        ports: [53]
+        log: false
+        description: "GUEST DNS to 10.20.40.1 (MUST precede RFC1918 block)"
+      - id: PF-40-02
+        action: block
+        src: "10.20.40.0/24"
+        dst: "RFC1918_ALL"
+        proto: any
+        ports: []
+        log: true
+        description: "GUEST block all RFC1918 internal destinations"
+      - id: PF-40-03
+        action: pass
+        src: "10.20.40.0/24"
+        dst: "any"
+        proto: tcp
+        ports: [80, 443]
+        log: true
+        description: "GUEST outbound HTTP and HTTPS"
+      - id: PF-40-99
+        action: block
+        src: "any"
+        dst: "any"
+        proto: any
+        ports: []
+        log: true
+        description: "GUEST explicit default deny"
+
+  vtnet1.50:
+    name: QUAR
+    rules:
+      - id: PF-50-99
+        action: block
+        src: "any"
+        dst: "any"
+        proto: any
+        ports: []
+        log: true
+        description: "QUAR drop all traffic (VLAN 50 reserved for Access-Accept carrying VLAN 50)"
+
+  vtnet1.60:
+    name: SEC
+    rules:
+      - id: PF-60-01
+        action: pass
+        src: "10.20.60.0/24"
+        dst: "10.20.60.1"
+        proto: any
+        ports: [53]
+        log: false
+        description: "SEC DNS to gateway"
+      - id: PF-60-02
+        action: pass
+        src: "10.20.60.0/24"
+        dst: "NTP_SERVERS"
+        proto: udp
+        ports: [123]
+        log: false
+        description: "SEC NTP sync"
+      - id: PF-60-03
+        action: pass
+        src: "10.20.60.0/24"
+        dst: "!RFC1918_ALL"
+        proto: tcp
+        ports: [80, 443]
+        log: false
+        description: "SEC OS package updates"
+      - id: PF-60-99
+        action: block
+        src: "any"
+        dst: "any"
+        proto: any
+        ports: []
+        log: true
+        description: "SEC explicit default deny"

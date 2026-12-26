@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880" role="img" aria-label="802.1X EAP-TLS Authentication Sequence and Failure Paths">
+<defs>
+  <marker id="arr-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/></marker>
+  <marker id="arr-auth" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/></marker>
+  <marker id="arr-tel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/></marker>
+  <marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/></marker>
+  <linearGradient id="hero-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0B1220"/>
+    <stop offset="60%" stop-color="#111C35"/>
+    <stop offset="100%" stop-color="#0F2942"/>
+  </linearGradient>
+</defs>
+<rect x="2" y="2" width="1596" height="876" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+<text x="56" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#0F172A">EAP-TLS Authentication Sequence and Failure Paths</text>
+<text x="56" y="98" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#475569">Mutual X.509 certificate verification with CRL checks and fail-closed enforcement</text>
+<line x1="56" y1="118" x2="1544" y2="118" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="80" y="146" width="280" height="74" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5"/>
+<text x="220.0" y="175.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Supplicant</text>
+<text x="220.0" y="209.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">STA-EMP-01 / UNAUTH</text>
+<line x1="220" y1="220" x2="220" y2="770" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="460" y="146" width="280" height="74" rx="12" fill="#CFFAFE" stroke="#0E7490" stroke-width="2.5"/>
+<text x="600.0" y="175.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Authenticator</text>
+<text x="600.0" y="209.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">AP-CORP-01 (hostapd)</text>
+<line x1="600" y1="220" x2="600" y2="770" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="860" y="146" width="280" height="74" rx="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+<text x="1000.0" y="175.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">AAA Server</text>
+<text x="1000.0" y="209.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">FreeRADIUS 3.2 (.20.10)</text>
+<line x1="1000" y1="220" x2="1000" y2="770" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="1240" y="146" width="280" height="74" rx="12" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.5"/>
+<text x="1380.0" y="175.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0F172A">PKI / CRL</text>
+<text x="1380.0" y="209.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0F172A">Issuing CA + CRL</text>
+<line x1="1380" y1="220" x2="1380" y2="770" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="64" y="242" width="1472" height="252" rx="10" fill="#DCFCE7" fill-opacity="0.35" stroke="#15803D" stroke-width="2"/>
+<text x="84" y="272" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#15803D">HAPPY PATH — Valid clientAuth Certificate (W-01)</text>
+<line x1="220" y1="316" x2="600" y2="316" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<rect x="282.2" y="284.0" width="255.5" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#15803D" stroke-width="1"/>
+<text x="410.0" y="302.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">1. EAPOL-Start / Identity</text>
+<line x1="600" y1="348" x2="1000" y2="348" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<rect x="677.0" y="316.0" width="246.0" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#15803D" stroke-width="1"/>
+<text x="800.0" y="334.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">2. RADIUS Access-Request</text>
+<line x1="1000" y1="384" x2="220" y2="384" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<rect x="411.0" y="352.0" width="398.0" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#15803D" stroke-width="1"/>
+<text x="610.0" y="370.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">3. Server Cert (SAN: radius.vwise.local)</text>
+<line x1="220" y1="418" x2="1000" y2="418" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<rect x="430.0" y="386.0" width="360.0" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#15803D" stroke-width="1"/>
+<text x="610.0" y="404.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">4. Client Cert + Finished (TLS 1.2+)</text>
+<line x1="1000" y1="444" x2="1380" y2="444" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<rect x="1100.2" y="412.0" width="179.5" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#15803D" stroke-width="1"/>
+<text x="1190.0" y="430.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">5. Chain + CRL OK</text>
+<line x1="1000" y1="476" x2="600" y2="476" stroke="#15803D" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arr-auth)"/>
+<rect x="624.8" y="444.0" width="350.5" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#15803D" stroke-width="1"/>
+<text x="800.0" y="462.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">6. Access-Accept -&gt; DHCP 10.20.30.x</text>
+<rect x="64" y="510" width="1472" height="84" rx="10" fill="#FEE2E2" fill-opacity="0.45" stroke="#DC2626" stroke-width="2"/>
+<text x="84" y="536" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#DC2626">FAILURE A — Expired / Self-Signed / Revoked Client Cert (W-02, W-03)</text>
+<line x1="1380" y1="574" x2="1000" y2="574" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#arr-bad)"/>
+<rect x="1100.2" y="542.0" width="179.5" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#DC2626" stroke-width="1"/>
+<text x="1190.0" y="560.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#DC2626">CRL / verify FAIL</text>
+<line x1="1000" y1="574" x2="600" y2="574" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#arr-bad)"/>
+<rect x="643.8" y="542.0" width="312.5" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#DC2626" stroke-width="1"/>
+<text x="800.0" y="560.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#DC2626">Access-Reject -&gt; No Port, No IP</text>
+<rect x="64" y="608" width="1472" height="84" rx="10" fill="#FEE2E2" fill-opacity="0.45" stroke="#DC2626" stroke-width="2"/>
+<text x="84" y="634" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#DC2626">FAILURE B — Untrusted Server Certificate or SAN Mismatch (W-11)</text>
+<line x1="1000" y1="672" x2="220" y2="672" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#arr-bad)"/>
+<rect x="358.8" y="640.0" width="502.5" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#DC2626" stroke-width="1"/>
+<text x="610.0" y="658.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#DC2626">Supplicant aborts BEFORE sending client certificate</text>
+<rect x="64" y="706" width="1472" height="80" rx="10" fill="#F1F5F9" stroke="#DC2626" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="84" y="732" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#DC2626">FAILURE C — FreeRADIUS Unavailable (W-09)</text>
+<line x1="600" y1="768" x2="1000" y2="768" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#arr-bad)"/>
+<rect x="567.8" y="736.0" width="464.5" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#DC2626" stroke-width="1"/>
+<text x="800.0" y="754.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#DC2626">Timeout -&gt; Fail Closed (no access) + WIDS Alert</text>
+<rect x="56" y="804" width="1488" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="80" y="836" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#475569">LEGEND:</text>
+<line x1="190" y1="830" x2="248" y2="830" stroke="#1E293B" stroke-width="3"/>
+<text x="260" y="836" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1E293B">Data (solid)</text>
+<line x1="520" y1="830" x2="578" y2="830" stroke="#15803D" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="590" y="836" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#15803D">Authentication (dashed)</text>
+<line x1="850" y1="830" x2="908" y2="830" stroke="#0284C7" stroke-width="3" stroke-dasharray="3 6"/>
+<text x="920" y="836" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0284C7">Telemetry (dotted)</text>
+<line x1="1180" y1="830" x2="1238" y2="830" stroke="#DC2626" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="1250" y="836" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#DC2626">Blocked / Hostile (red)</text>
+</svg>

@@ -1,0 +1,15 @@
+# STATUS: UNTESTED
+# FreeRADIUS 3.2 mods-enabled/vwise_linelog — structured JSON auth events for WIDS ingestion.
+linelog vwise_linelog {
+    filename = /var/log/freeradius/vwise-auth.jsonl
+    escape_filenames = no
+    permissions = 0640
+    format = '{"ts":"%t","event":"radius.packet","type":"%{reply:Packet-Type}","user":"%{User-Name}","cn":"%{TLS-Client-Cert-Common-Name}","mac":"%{Calling-Station-Id}","nas_id":"%{NAS-Identifier}","nas_ip":"%{NAS-IP-Address}","vlan":"%{reply:Tunnel-Private-Group-Id}","eap_type":"%{EAP-Type}","reply_msg":"%{reply:Reply-Message}"}'
+    reference = "messages.%{%{reply:Packet-Type}:-default}"
+    messages {
+        default = '{"ts":"%t","event":"radius.other","type":"%{reply:Packet-Type}","user":"%{User-Name}","cn":"%{TLS-Client-Cert-Common-Name}","mac":"%{Calling-Station-Id}","nas_id":"%{NAS-Identifier}","nas_ip":"%{NAS-IP-Address}"}'
+        Access-Accept = '{"ts":"%t","event":"radius.accept","type":"Access-Accept","user":"%{User-Name}","cn":"%{TLS-Client-Cert-Common-Name}","mac":"%{Calling-Station-Id}","nas_id":"%{NAS-Identifier}","nas_ip":"%{NAS-IP-Address}","vlan":"%{reply:Tunnel-Private-Group-Id}","eap_type":"%{EAP-Type}"}'
+        Access-Reject = '{"ts":"%t","event":"radius.reject","type":"Access-Reject","user":"%{User-Name}","cn":"%{TLS-Client-Cert-Common-Name}","mac":"%{Calling-Station-Id}","nas_id":"%{NAS-Identifier}","nas_ip":"%{NAS-IP-Address}","eap_type":"%{EAP-Type}","reply_msg":"%{reply:Reply-Message}"}'
+        Access-Challenge = '{"ts":"%t","event":"radius.challenge","type":"Access-Challenge","user":"%{User-Name}","mac":"%{Calling-Station-Id}","nas_id":"%{NAS-Identifier}","eap_type":"%{EAP-Type}"}'
+    }
+}

@@ -1,0 +1,40 @@
+# STATUS: UNTESTED
+# FreeRADIUS 3.2 sites-enabled/default — minimal EAP-TLS site (fail-closed, JSON linelog).
+server default {
+    listen {
+        type = auth
+        ipaddr = 10.20.20.10
+        port = 1812
+    }
+
+    listen {
+        type = acct
+        ipaddr = 10.20.20.10
+        port = 1813
+    }
+
+    authorize {
+        filter_username
+        eap {
+            ok = return
+        }
+        files
+        reject
+    }
+
+    authenticate {
+        eap
+    }
+
+    accounting {
+        detail
+    }
+
+    post-auth {
+        vwise_linelog
+        Post-Auth-Type REJECT {
+            vwise_linelog
+            attr_filter.access_reject
+        }
+    }
+}

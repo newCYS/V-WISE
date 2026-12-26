@@ -1,0 +1,39 @@
+{
+  "uid": "vwise-wireless-inventory-rogue",
+  "title": "V-WISE Wireless Inventory & Rogue",
+  "tags": ["vwise", "wireless"],
+  "style": "dark",
+  "timezone": "utc",
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "templating": {
+    "list": [
+      { "name": "test_id", "type": "textbox", "query": "", "current": { "text": "", "value": "" } },
+      { "name": "sta_mac", "type": "textbox", "query": "", "current": { "text": "", "value": "" } }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Observed APs",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "vwise-sqlite" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        { "refId": "A", "rawQueryText": "SELECT bssid, ssid, channel, first_seen, last_seen, frame_count FROM v_ap_observed ORDER BY last_seen DESC;" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "RSN/PMF & Rogue Alerts",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "vwise-sqlite" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        { "refId": "A", "rawQueryText": "SELECT ts_utc, type, bssid, ssid, channel, severity, summary FROM v_alerts_open WHERE type IN ('EVIL_TWIN', 'ROGUE_AP', 'AP_IDENTITY_ANOMALY', 'RSN_DOWNGRADE', 'UNPROTECTED_MGMT_ON_PMF_BSS', 'DEAUTH_RATE_ANOMALY') LIMIT 100;" }
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}

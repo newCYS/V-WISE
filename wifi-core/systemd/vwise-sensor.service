@@ -1,0 +1,19 @@
+# STATUS: UNTESTED
+# Run on: VM-WIFI-CORE (/etc/systemd/system/vwise-sensor.service)
+[Unit]
+Description=V-WISE Passive hwsim0 Frame Sensor (forwards over TLS to 10.20.60.10:8443)
+After=network-online.target vwise-wifi-core.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/vwise/vwise.env
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+ExecStartPre=/sbin/ip link set dev hwsim0 up
+ExecStart=/usr/bin/python3 /opt/v-wise/wifi-core/sensor/hwsim_sensor.py --iface hwsim0 --api-url https://10.20.60.10:8443 --ca-file /etc/vwise/pki/vwise-ca-chain.pem --ring-dir /var/lib/vwise/pcap-ring
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
